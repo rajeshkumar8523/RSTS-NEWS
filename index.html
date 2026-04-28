@@ -2,22 +2,19 @@
 <html lang="te">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
-    <title>RSTS News | తాజా తెలుగు వార్తలు</title>
-    <!-- Tailwind CSS + Font Awesome + Google Fonts Telugu -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>RSTS Scroll | 50+ తాజా వార్తలు - వే2న్యూస్ స్టయిల్</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {
             theme: {
                 extend: {
                     fontFamily: {
-                        'telugu': ['"Noto Sans Telugu"', '"Gadugi"', 'Segoe UI', 'system-ui', 'sans-serif'],
+                        'telugu': ['"Noto Sans Telugu"', '"Gadugi"', 'Segoe UI', 'sans-serif'],
                     },
                     colors: {
-                        'rsts-primary': '#DC2626',     /* bold red like way2news */
+                        'rsts-primary': '#E11D48',
                         'rsts-dark': '#1F2937',
-                        'rsts-accent': '#F59E0B',
-                        'rsts-gray': '#F3F4F6',
                     }
                 }
             }
@@ -26,397 +23,585 @@
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Telugu:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
     <style>
-        * { scroll-behavior: smooth; -webkit-tap-highlight-color: transparent; }
-        body { font-family: 'Noto Sans Telugu', 'Segoe UI', sans-serif; background: #fafaf9; }
-        /* card hover & animations */
-        .news-card {
-            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
         }
-        .news-card:active {
-            transform: scale(0.98);
-        }
-        @media (hover: hover) {
-            .news-card:hover {
-                transform: translateY(-4px);
-                box-shadow: 0 20px 25px -12px rgba(0,0,0,0.12);
-            }
-        }
-        /* breaking ticker for mobile */
-        .ticker-wrap {
+        body {
+            font-family: 'Noto Sans Telugu', 'Segoe UI', sans-serif;
+            background: #000;
             overflow: hidden;
-            white-space: nowrap;
+            position: fixed;
             width: 100%;
+            height: 100%;
         }
-        .ticker-move {
-            display: inline-block;
-            animation: tickerScroll 24s linear infinite;
-            padding-left: 100%;
+        
+        .reels-container {
+            height: 100vh;
+            width: 100%;
+            overflow-y: scroll;
+            scroll-snap-type: y mandatory;
+            scroll-behavior: smooth;
+            -webkit-overflow-scrolling: touch;
         }
-        @keyframes tickerScroll {
-            0% { transform: translate(0, 0); }
-            100% { transform: translate(-100%, 0); }
-        }
-        /* active category indicator */
-        .cat-active {
-            border-bottom: 3px solid #DC2626;
-            color: #DC2626;
-            font-weight: 700;
-        }
-        /* mobile category scrollbar hidden but functional */
-        .no-scrollbar::-webkit-scrollbar {
+        
+        .reels-container::-webkit-scrollbar {
             display: none;
         }
-        .no-scrollbar {
-            -ms-overflow-style: none;
-            scrollbar-width: none;
+        
+        .news-reel {
+            scroll-snap-align: start;
+            scroll-snap-stop: always;
+            height: 100vh;
+            width: 100%;
+            position: relative;
+            background: #ffffff;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
         }
-        /* custom loader shimmer */
-        .shimmer {
-            background: linear-gradient(110deg, #ececec 8%, #f5f5f5 18%, #ececec 33%);
-            background-size: 200% 100%;
-            animation: shimmer 1.2s linear infinite;
+        
+        .image-half {
+            flex: 1;
+            position: relative;
+            min-height: 45%;
+            background: #1a1a1a;
+            overflow: hidden;
         }
-        @keyframes shimmer {
-            to { background-position-x: -200%; }
+        
+        .news-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .content-half {
+            flex: 1;
+            background: white;
+            padding: 1.2rem 1.2rem 1rem 1.2rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            border-top-left-radius: 20px;
+            border-top-right-radius: 20px;
+            margin-top: -12px;
+            position: relative;
+            z-index: 2;
+            box-shadow: 0 -4px 12px rgba(0,0,0,0.08);
+        }
+        
+        .category-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            background: #E11D48;
+            color: white;
+            padding: 0.2rem 0.8rem;
+            border-radius: 2rem;
+            font-size: 0.65rem;
+            font-weight: 700;
+            width: fit-content;
+            margin-bottom: 0.6rem;
+        }
+        
+        .news-title {
+            font-size: 1.5rem;
+            font-weight: 800;
+            line-height: 1.3;
+            color: #1f2937;
+            margin-bottom: 0.5rem;
+        }
+        
+        .news-desc {
+            font-size: 0.88rem;
+            line-height: 1.5;
+            color: #4b5563;
+            margin-bottom: 0.75rem;
+            display: -webkit-box;
+            -webkit-line-clamp: 6;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        
+        .meta-info {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            font-size: 0.65rem;
+            color: #9ca3af;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+        }
+        
+        .trending-badge {
+            background: #fee2e2;
+            color: #E11D48;
+            padding: 0.2rem 0.6rem;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.6rem;
+        }
+        
+        .action-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-around;
+            gap: 1rem;
+            margin-top: 0.5rem;
+            padding-top: 0.6rem;
+            border-top: 1px solid #f0f0f0;
+        }
+        
+        .action-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.25rem;
+            cursor: pointer;
+            transition: transform 0.1s ease;
+            background: transparent;
+            padding: 0.25rem 0.5rem;
+            border-radius: 2rem;
+        }
+        
+        .action-item:active {
+            transform: scale(0.92);
+        }
+        
+        .action-item i {
+            font-size: 1.3rem;
+            color: #6b7280;
+        }
+        
+        .action-item span {
+            font-size: 0.6rem;
+            font-weight: 600;
+            color: #6b7280;
+        }
+        
+        .reels-header {
+            position: fixed;
+            top: 12px;
+            left: 0;
+            right: 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 16px;
+            z-index: 50;
+            pointer-events: none;
+        }
+        
+        .logo-area {
+            pointer-events: auto;
+            background: rgba(0,0,0,0.6);
+            backdrop-filter: blur(8px);
+            padding: 6px 14px;
+            border-radius: 40px;
+        }
+        
+        .logo-text {
+            font-weight: 800;
+            font-size: 1rem;
+            color: white;
+        }
+        
+        .logo-text span {
+            color: #E11D48;
+        }
+        
+        .status-icons {
+            pointer-events: auto;
+            display: flex;
+            gap: 12px;
+            background: rgba(0,0,0,0.5);
+            backdrop-filter: blur(8px);
+            padding: 6px 12px;
+            border-radius: 40px;
+        }
+        
+        .status-icons i {
+            color: white;
+            font-size: 0.9rem;
+            cursor: pointer;
+        }
+        
+        .search-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.95);
+            z-index: 100;
+            padding: 60px 20px 20px;
+            transform: translateY(-100%);
+            transition: transform 0.3s ease;
+            backdrop-filter: blur(12px);
+        }
+        
+        .search-modal.active {
+            transform: translateY(0);
+        }
+        
+        .search-input-wrapper {
+            background: white;
+            border-radius: 50px;
+            padding: 4px 16px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+        
+        .search-input-wrapper input {
+            flex: 1;
+            padding: 12px 0;
+            border: none;
+            outline: none;
+            font-size: 1rem;
+            background: transparent;
+            font-family: inherit;
+        }
+        
+        .search-results {
+            max-height: 70vh;
+            overflow-y: auto;
+            color: white;
+        }
+        
+        .search-result-item {
+            background: rgba(255,255,255,0.1);
+            border-radius: 16px;
+            padding: 12px;
+            margin-bottom: 12px;
+            cursor: pointer;
+        }
+        
+        .close-search {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+        }
+        
+        .slide-counter {
+            position: fixed;
+            bottom: 20px;
+            right: 16px;
+            background: rgba(0,0,0,0.6);
+            backdrop-filter: blur(8px);
+            padding: 5px 12px;
+            border-radius: 40px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            color: white;
+            z-index: 40;
+            pointer-events: none;
+            font-family: monospace;
+        }
+        
+        @media (max-width: 480px) {
+            .news-title { font-size: 1.25rem; }
+            .content-half { padding: 1rem; }
+            .action-item i { font-size: 1.2rem; }
         }
     </style>
 </head>
-<body class="font-telugu bg-gray-50">
+<body>
 
-    <!-- ====================== HEADER : RSTS NEWS (Way2News Style) ====================== -->
-    <header class="sticky top-0 z-50 bg-white shadow-md">
-        <!-- Breaking news alert strip -->
-        <div class="bg-black text-white py-1.5 px-3 flex items-center gap-2 overflow-hidden">
-            <div class="flex-shrink-0 flex items-center gap-1">
-                <span class="bg-rsts-primary text-[10px] font-bold px-1.5 py-0.5 rounded-md animate-pulse">LIVE</span>
-                <span class="text-xs font-semibold hidden sm:inline">బ్రేకింగ్:</span>
-            </div>
-            <div class="ticker-wrap flex-1">
-                <div class="ticker-move text-xs sm:text-sm font-medium text-gray-200">
-                    🔴 RSTS ప్రత్యేకం: తెలంగాణ బడ్జెట్ 2025 నేలపాలన | టీమిండియా సెమీస్‌లోకి | హైదరాబాద్‌లో భారీ వర్షాలు | సినిమా రిలీజ్ డేట్లు మార్పు
-                </div>
-            </div>
-           
+    <div class="reels-header">
+        <div class="logo-area">
+            <div class="logo-text"><span>RSTS</span> న్యూస్</div>
         </div>
-
-        <!-- Main logo + mobile hamburger concept (using flex) -->
-        <div class="px-4 py-2 flex items-center justify-between">
-            <div class="flex items-center gap-2">
-                <div class="text-2xl sm:text-3xl font-extrabold tracking-tight">
-                    <span class="text-rsts-primary">RSTS</span>
-                    <span class="text-gray-800">న్యూస్</span>
-                </div>
-                <span class="bg-gray-100 text-[9px] font-bold px-2 py-0.5 rounded-full text-gray-600">తెలుగు</span>
-            </div>
-            <div class="flex items-center gap-3">
-                <i class="fas fa-search text-gray-600 text-lg sm:hidden" id="mobileSearchIcon"></i>
-                <div class="hidden sm:block relative">
-                    <input type="text" id="searchInput" placeholder="వార్తలు వెతకండి..." class="w-56 border border-gray-300 rounded-full py-1.5 pl-8 pr-3 text-sm focus:outline-none focus:ring-2 focus:ring-rsts-primary/50">
-                    <i class="fas fa-search absolute left-2.5 top-2 text-gray-400 text-xs"></i>
-                </div>
-                <i class="fas fa-user-circle text-gray-700 text-2xl"></i>
-            </div>
+        <div class="status-icons">
+            <i class="fas fa-search" id="searchIcon"></i>
+            <i class="fas fa-sliders-h"></i>
         </div>
-
-        <!-- Mobile search drawer (hidden by default) -->
-        <div id="mobileSearchDrawer" class="hidden px-4 pb-3 bg-white border-t border-gray-100">
-            <div class="relative w-full">
-                <input type="text" id="mobileSearchInput" placeholder="వార్తలు, వర్గాలు..." class="w-full border border-gray-300 rounded-full py-2 pl-9 pr-3 text-sm focus:outline-none focus:ring-2 focus:ring-rsts-primary">
-                <i class="fas fa-search absolute left-3 top-2.5 text-gray-400 text-sm"></i>
-            </div>
+    </div>
+    
+    <div class="search-modal" id="searchModal">
+        <i class="fas fa-times close-search" id="closeSearch"></i>
+        <div class="search-input-wrapper">
+            <i class="fas fa-search text-gray-400"></i>
+            <input type="text" id="searchInput" placeholder="వార్తలు వెతకండి..." autocomplete="off">
         </div>
-
-        <!-- Horizontal Category Navigation (swipe-friendly) -->
-        <nav class="border-t border-gray-100 bg-white overflow-x-auto no-scrollbar px-2 py-2 shadow-sm">
-            <ul class="flex gap-4 sm:gap-6 text-sm font-semibold whitespace-nowrap px-1">
-                <li><a href="#" data-cat="home" class="cat-link inline-block px-1 py-1 text-gray-700 hover:text-rsts-primary transition">హోమ్</a></li>
-                <li><a href="#" data-cat="తెలంగాణ" class="cat-link inline-block px-1 py-1 text-gray-700 hover:text-rsts-primary">తెలంగాణ</a></li>
-                <li><a href="#" data-cat="ఆంధ్రప్రదేశ్" class="cat-link inline-block px-1 py-1 text-gray-700 hover:text-rsts-primary">ఏపీ</a></li>
-                <li><a href="#" data-cat="జాతీయ" class="cat-link inline-block px-1 py-1 text-gray-700 hover:text-rsts-primary">జాతీయ</a></li>
-                <li><a href="#" data-cat="అంతర్జాతీయ" class="cat-link inline-block px-1 py-1 text-gray-700 hover:text-rsts-primary">అంతర్జాతీయ</a></li>
-                <li><a href="#" data-cat="సినిమా" class="cat-link inline-block px-1 py-1 text-gray-700 hover:text-rsts-primary">సినిమా</a></li>
-                <li><a href="#" data-cat="క్రీడలు" class="cat-link inline-block px-1 py-1 text-gray-700 hover:text-rsts-primary">క్రీడలు</a></li>
-                <li><a href="#" data-cat="బిజినెస్" class="cat-link inline-block px-1 py-1 text-gray-700 hover:text-rsts-primary">బిజినెస్</a></li>
-                <li><a href="#" data-cat="టెక్నాలజీ" class="cat-link inline-block px-1 py-1 text-gray-700 hover:text-rsts-primary">టెక్</a></li>
-                <li><a href="#" data-cat="లైఫ్ స్టయిల్" class="cat-link inline-block px-1 py-1 text-gray-700 hover:text-rsts-primary">లైఫ్ స్టయిల్</a></li>
-            </ul>
-        </nav>
-    </header>
-
-    <!-- ====================== MAIN CONTENT ====================== -->
-    <main class="max-w-7xl mx-auto px-3 sm:px-5 py-4">
-        <!-- Featured Section: Hero + Top headlines stacked on mobile, row on desktop -->
-        <div class="grid grid-cols-1 lg:grid-cols-3 gap-5 mb-8">
-            <!-- Main featured story (full width on mobile) -->
-            <div class="lg:col-span-2 bg-white rounded-2xl shadow-sm overflow-hidden border border-gray-100">
-                <img id="heroImg" src="https://picsum.photos/id/104/800/480" alt="featured" class="w-full h-56 sm:h-72 object-cover">
-                <div class="p-4 sm:p-5">
-                    <div class="flex flex-wrap items-center gap-2 text-xs mb-2">
-                        <span class="bg-red-100 text-rsts-primary px-2 py-0.5 rounded-full font-bold">ట్రెండింగ్</span>
-                        <span class="text-gray-500"><i class="far fa-clock"></i> 2 గంటల క్రితం</span>
-                    </div>
-                    <h1 id="heroTitle" class="text-xl sm:text-2xl md:text-3xl font-extrabold text-gray-900 leading-tight">తెలుగు రాష్ట్రాల్లో కేంద్రం కీలక నిర్ణయం - ప్రజలకు ఊరట</h1>
-                    <p id="heroDesc" class="text-gray-600 mt-2 text-sm sm:text-base">నూతన పథకాలతో రైతులు, మహిళలకు ప్రత్యేక చేయూత. ముఖ్యమంత్రి ఈ నెలాఖరులో ప్రకటించనున్నారు.</p>
-                    <button class="mt-3 text-rsts-primary font-semibold text-sm flex items-center gap-1">పూర్తి కథనం <i class="fas fa-arrow-right text-xs"></i></button>
-                </div>
-            </div>
-
-            <!-- Right Side: Top Headlines + Quick Poll (stacked on mobile) -->
-            <div class="space-y-4">
-                <div class="bg-white rounded-2xl p-4 shadow-sm border border-gray-100">
-                    <div class="flex items-center gap-2 border-b border-gray-200 pb-2 mb-3">
-                        <i class="fas fa-fire text-rsts-primary"></i>
-                        <h3 class="font-bold text-gray-800">టాప్ హెడ్‌లైన్స్</h3>
-                    </div>
-                    <ul id="topHeadlinesList" class="space-y-3">
-                        <!-- dynamic list via js -->
-                    </ul>
-                </div>
-                <div class="bg-gradient-to-r from-orange-50 to-red-50 rounded-2xl p-4">
-                    <div class="flex items-center gap-2 text-rsts-primary mb-2"><i class="fas fa-poll-h"></i><span class="font-bold text-sm">క్విక్ పోల్</span></div>
-                    <p class="text-sm font-medium">మీ ప్రకారం ఈ సారి బడ్జెట్ ప్రజలకు ఎంత ఉపయోగకరం?</p>
-                    <div class="flex gap-2 mt-3 flex-wrap">
-                        <span class="bg-white px-3 py-1.5 rounded-full text-xs shadow-sm cursor-pointer transition active:scale-95">✅ చాలా మంచిది</span>
-                        <span class="bg-white px-3 py-1.5 rounded-full text-xs shadow-sm cursor-pointer transition">⚠️ సరాసరి</span>
-                        <span class="bg-white px-3 py-1.5 rounded-full text-xs shadow-sm cursor-pointer">❌ నిరాశపరిచింది</span>
-                    </div>
-                </div>
-            </div>
+        <div class="search-results" id="searchResults">
+            <div class="text-center text-gray-400 p-4">🔍 న్యూస్ సెర్చ్ చేయండి</div>
         </div>
-
-        <!-- Section Header with filter chips (mobile friendly) -->
-        <div class="flex flex-wrap justify-between items-center border-b border-gray-200 pb-3 mb-5">
-            <h2 class="text-xl sm:text-2xl font-bold text-gray-800 flex items-center gap-2">
-                <i class="fas fa-newspaper text-rsts-primary text-lg"></i>
-                <span id="dynamicSectionTitle">తాజా వార్తలు</span>
-            </h2>
-            <div class="flex gap-1.5 mt-2 sm:mt-0">
-                <button data-filter="all" class="filter-chip-active filter-chip bg-rsts-primary text-white px-3 py-1 rounded-full text-xs font-medium">అన్నీ</button>
-                <button data-filter="తెలంగాణ" class="filter-chip bg-gray-100 text-gray-700 px-3 py-1 rounded-full text-xs font-medium">తెలంగాణ</button>
-                <button data-filter="సినిమా" class="filter-chip bg-gray-100 text-gray-700 px-3 py-1 rounded-full text-xs font-medium">సినిమా</button>
-            </div>
-        </div>
-
-        <!-- Dynamic News Grid - responsive columns (1 on mobile, 2 on tablet, 3 on desktop) -->
-        <div id="newsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 transition-all duration-300">
-            <!-- Cards injected via JS -->
-        </div>
-
-        <!-- Load More Button -->
-        <div class="flex justify-center my-10">
-            <button id="loadMoreBtn" class="bg-white border border-rsts-primary text-rsts-primary px-6 py-2.5 rounded-full font-semibold text-sm shadow-sm hover:bg-rsts-primary hover:text-white transition active:scale-95">మరిన్ని వార్తలు చూడండి <i class="fas fa-chevron-down ml-1 text-xs"></i></button>
-        </div>
-    </main>
-
-    <!-- ====================== FOOTER (Way2News style) ====================== -->
-    <footer class="bg-gray-900 text-gray-300 mt-8 pt-8 pb-5">
-        <div class="max-w-7xl mx-auto px-4 grid grid-cols-2 md:grid-cols-4 gap-6">
-            <div>
-                <div class="text-2xl font-bold text-white"><span class="text-rsts-primary">RSTS</span> న్యూస్</div>
-                <p class="text-xs mt-2 opacity-80">తెలుగు వార్తల్లో విశ్వసనీయత - వేగవంతమైన, ఖచ్చితమైన కవరేజ్.</p>
-                <div class="flex gap-3 mt-3 text-lg"><i class="fab fa-facebook-f hover:text-white cursor-pointer"></i><i class="fab fa-twitter hover:text-white"></i><i class="fab fa-youtube hover:text-white"></i><i class="fab fa-instagram hover:text-white"></i></div>
-            </div>
-            <div><h4 class="font-bold text-white text-sm mb-2">విభాగాలు</h4><ul class="space-y-1 text-xs"><li>రాజకీయాలు</li><li>విద్య</li><li>ఆరోగ్యం</li><li>మన ఊరు</li></ul></div>
-            <div><h4 class="font-bold text-white text-sm mb-2">సంస్థ</h4><ul class="space-y-1 text-xs"><li>మా గురించి</li><li>సంప్రదింపులు</li><li>గోప్యతా నియమాలు</li><li>నిబంధనలు</li></ul></div>
-            <div><h4 class="font-bold text-white text-sm mb-2">RSTS యాప్</h4><p class="text-xs">తాజా వార్తల కోసం యాప్ డౌన్లోడ్ చేసుకోండి</p><div class="flex gap-2 mt-2"><i class="fab fa-google-play text-xl"></i><i class="fab fa-apple text-xl"></i></div></div>
-        </div>
-        <div class="text-center text-gray-500 text-[10px] pt-5 border-t border-gray-800 mt-5">© 2025 RSTS News - తెలుగు. All Rights Reserved. Powered By Vspaze Technologies</div>
-    </footer>
+    </div>
+    
+    <div class="slide-counter" id="slideCounter">1/62</div>
+    <div class="reels-container" id="reelsContainer"></div>
 
     <script>
-        // ====================== MOCK TELUGU NEWS DATABASE (WAY2STYLE) ======================
-        const newsDatabase = [
-            { id:1, title:"తెలంగాణ బడ్జెట్ 2025: రూ.2 లక్షల కోట్ల బడ్జెట్ ప్రకటన", desc:"రైతు రుణ మాఫీ, మహిళా నిధులు పెంపు - సీఎం ముఖ్య ప్రకటనలు", category:"తెలంగాణ", image:"https://picsum.photos/id/29/400/240", time:"1 గంట క్రితం", trending:true },
-            { id:2, title:"విజయవాడలో కాలుష్య నియంత్రణ చర్యలు: దుకాణాలపై తనిఖీలు", desc:"పర్యావరణ శాఖ కీలక ఆదేశాలు, నోటీసులు జారీ", category:"ఆంధ్రప్రదేశ్", image:"https://picsum.photos/id/12/400/240", time:"2 గంటల క్రితం" },
-            { id:3, title:"పుష్ప 2 రివ్యూ: అల్లు అర్జున్ రికార్డు సృష్టించిన మాస్ ఎంటర్టైనర్", desc:"ప్రపంచవ్యాప్తంగా 1200 కోట్ల కలెక్షన్స్ టార్గెట్", category:"సినిమా", image:"https://picsum.photos/id/96/400/240", time:"4 గంటల క్రితం", trending:true },
-            { id:4, title:"ఇండియా vs పాకిస్థాన్: వర్షం వల్ల మ్యాచ్ రద్దు", desc:"పాయింట్ల పట్టికలో ఒక్కొక్కరికి ఒక పాయింట్", category:"క్రీడలు", image:"https://picsum.photos/id/27/400/240", time:"6 గంటల క్రితం" },
-            { id:5, title:"కేంద్రం కొత్త పథకం: ప్రతి గృహానికి ఉచిత గ్యాస్ కనెక్షన్", desc:"ప్రధాని ఉజ్జ్వల యోజన పొడిగింపు", category:"జాతీయ", image:"https://picsum.photos/id/22/400/240", time:"8 గంటల క్రితం" },
-            { id:6, title:"టెస్లా భారత్లో ఎలక్ట్రిక్ కార్ల ధరలు ప్రకటన", desc:"చెన్నై ప్లాంట్ ఏర్పాటు, 25 లక్షల నుంచి ప్రారంభం", category:"బిజినెస్", image:"https://picsum.photos/id/91/400/240", time:"10 గంటల క్రితం" },
-            { id:7, title:"చంద్రయాన్-4 అప్డేట్: 2026లో ప్రయోగం లక్ష్యం", desc:"ఇస్రో విజయవంతమైన మాడ్యూల్ పరీక్షలు", category:"టెక్నాలజీ", image:"https://picsum.photos/id/4/400/240", time:"12 గంటల క్రితం" },
-            { id:8, title:"అమెరికా ఎన్నికల ప్రభావం: విదేశాంగ విధానంలో మార్పు సూచన", desc:"భారత్ స్నేహపూర్వక వైఖరి కొనసాగుతుందని నిపుణులు", category:"అంతర్జాతీయ", image:"https://picsum.photos/id/78/400/240", time:"1 రోజు క్రితం" },
-            { id:9, title:"హైదరాబాద్ ఐటీ ఉద్యోగులకు శుభవార్త: 30,000 కొత్త పోస్టులు", desc:"మైక్రోసాఫ్ట్, గూగుల్ విస్తరణ ప్రణాళికలు", category:"తెలంగాణ", image:"https://picsum.photos/id/106/400/240", time:"3 గంటల క్రితం" },
-            { id:10, title:"NTPC భద్రాద్రి పవర్ ప్లాంట్ ప్రారంభం", desc:"300 మెగావాట్ల విద్యుత్ ఉత్పత్తి ప్రారంభం", category:"బిజినెస్", image:"https://picsum.photos/id/77/400/240", time:"5 గంటల క్రితం" },
-            { id:11, title:"ప్రపంచ కప్ సెమీలో న్యూజిలాండ్ తో టీమిండియా పోరు", desc:"ధోని ప్రత్యేక వ్యూహాలు ఫలిస్తాయా ?", category:"క్రీడలు", image:"https://picsum.photos/id/33/400/240", time:"2 గంటల క్రితం", trending:true },
-            { id:12, title:"నేచురల్ ఫార్మింగ్ ప్రోత్సాహకాలు: నీలం సంజీవారెడ్డి ప్రణాళిక", desc:"రసాయన రహిత వ్యవసాయంపై కేంద్ర విడుదల చేసిన మార్గదర్శకాలు", category:"జాతీయ", image:"https://picsum.photos/id/15/400/240", time:"6 గంటల క్రితం" },
-            { id:13, title:"యంగ్ హీరో సిద్ధు జొన్నలగడ్డ కొత్త చిత్రం ఫస్ట్ లుక్ విడుదల", desc:"భారీ అంచనాల మధ్య సోషల్ మీడియా ట్రెండింగ్", category:"సినిమా", image:"https://picsum.photos/id/55/400/240", time:"9 గంటల క్రితం" },
-            { id:14, title:"5జీ కవరేజీ కోసం మరిన్ని టవర్లు: నిర్ణయం తీసుకున్న టెలికాం మంత్రి", desc:"పల్లెల్లోనూ వేగంగా ఇంటర్నెట్", category:"టెక్నాలజీ", image:"https://picsum.photos/id/76/400/240", time:"1 రోజు క్రితం" }
-        ];
-
-        const extraNewsBatch = [
-            { id:15, title:"ఉమ్మడి జిల్లాలో భారీ వర్షాలు: 3 రోజులు ఆరెంజ్ అలర్ట్", desc:"వాగులు, వంకల్లో నీటి ప్రవాహం పెరిగింది", category:"తెలంగాణ", image:"https://picsum.photos/id/42/400/240", time:"2 గంటల క్రితం" },
-            { id:16, title:"ఏపీలో సీఎం జగన్ కీలక సమీక్ష: నూతన పథకాల ప్రారంభం", desc:"జన్మభూమి కార్యక్రమంలో ప్రజలకు త్వరలో ఊరట", category:"ఆంధ్రప్రదేశ్", image:"https://picsum.photos/id/18/400/240", time:"4 గంటల క్రితం" }
-        ];
-
-        let masterNews = [...newsDatabase];
-        let currentCategory = "all";
-        let searchQuery = "";
-        let displayLimit = 9;    // initial load
-
-        // Merge extra after slight delay to simulate fresh update
-        setTimeout(() => {
-            masterNews.push(...extraNewsBatch);
-            renderAll();
-        }, 900);
-
-        // Helper: filter based on category + search
-        function getFilteredNews() {
-            let filtered = [...masterNews];
-            if (currentCategory !== "all" && currentCategory !== "home") {
-                filtered = filtered.filter(item => item.category === currentCategory);
-            }
-            if (searchQuery.trim() !== "") {
-                const q = searchQuery.toLowerCase();
-                filtered = filtered.filter(item => item.title.toLowerCase().includes(q) || item.desc.toLowerCase().includes(q));
-            }
-            return filtered;
+        // ====================== 50+ NEWS DATA GENERATED ======================
+        const categories = ["తెలంగాణ", "ఆంధ్రప్రదేశ్", "సినిమా", "క్రీడలు", "జాతీయ", "అంతర్జాతీయ", "టెక్నాలజీ", "బిజినెస్"];
+        const titles = {
+            "తెలంగాణ": ["తెలంగాణలో కొత్త పథకం ప్రారంభం", "హైదరాబాద్ మెట్రో విస్తరణ", "కాకతీయ సంస్కృతి పునరుజ్జీవనం", "తెలంగాణలో మహిళా సాధికారత", "ఉమ్మడి జిల్లాలో అభివృద్ధి పనులు", "తెలంగాణలో నూతన మెడికల్ కళాశాలలు", "వరంగల్ లో పర్యాటక ప్రాజెక్టు"],
+            "ఆంధ్రప్రదేశ్": ["ఏపీలో అమరావతి నిర్మాణాలు వేగం", "విశాఖపట్నంలో కొత్త ఓడరేవు", "ఏపీలో రైతు ఋణమాఫీ", "గుంటూరులో ఐటీ పార్క్ ఏర్పాటు", "తిరుపతిలో దేవస్థానం అభివృద్ధి"],
+            "సినిమా": ["తెలుగు సినిమా బాక్సాఫీస్ రికార్డులు", "కొత్త చిత్రం ప్రకటన", "నటుడి పుట్టినరోజు వేడుకలు", "సినిమా రివ్యూ: బ్లాక్ బస్టర్", "చిత్ర పరిశ్రమలో నూతన టెక్నాలజీ", "యంగ్ డైరెక్టర్ కొత్త సినిమా"],
+            "క్రీడలు": ["టీమిండియా విజయంపై సంబరాలు", "ఇండియన్ ప్రీమియర్ లీగ్ షెడ్యూల్", "ప్రపంచ కప్ ప్రిపరేషన్స్", "బ్యాడ్మింటన్ టోర్నమెంట్", "క్రికెట్ లెజెండ్ రిటైర్మెంట్", "అథ్లెట్లకు ప్రోత్సాహకాలు"],
+            "జాతీయ": ["కేంద్ర బడ్జెట్లో కొత్త ప్రకటనలు", "రైల్వే మౌలిక సదుపాయాల నూతన ప్రాజెక్టులు", "జాతీయ విద్యావిధానంలో సవరణలు", "కేంద్ర ప్రభుత్వ సంక్షేమ పథకాలు", "రక్షణ రంగంలో కొత్త ఒప్పందాలు"],
+            "అంతర్జాతీయ": ["అమెరికా-భారత వాణిజ్య ఒప్పందం", "చైనా సరిహద్దు సమస్యలపై చర్చలు", "యుద్ధ ప్రభావంపై ఐక్యరాజ్యసమితి నివేదిక", "ఆస్ట్రేలియా వీసా నిబంధనల్లో మార్పులు", "గల్ఫ్ దేశాల్లో భారతీయులకు ఉపాధి అవకాశాలు"],
+            "టెక్నాలజీ": ["ఆర్టిఫిషియల్ ఇంటెలిజెన్స్ లో భారత పురోగతి", "స్మార్ట్ఫోన్ కొత్త మోడల్ లాంచ్", "సైబర్ సెక్యూరిటీ కొత్త చర్యలు", "గగన్ స్వదేశీ నావిగేషన్ సిస్టమ్", "స్పేస్ టెక్నాలజీ లో అడ్వాన్స్ మెంట్"],
+            "బిజినెస్": ["స్టాక్ మార్కెట్ ర్యాలీ", "కంపెనీల త్రైమాసిక ఫలితాలు", "ఎగుమతులు పెరుగుదల", "కొత్త స్టార్టప్ పాలసీలు", "బ్యాంకింగ్ రంగంలో మార్పులు"]
+        };
+        
+        function getRandomTime() {
+            const times = ["1 గంట క్రితం", "2 గంటల క్రితం", "3 గంటల క్రితం", "4 గంటల క్రితం", "5 గంటల క్రితం", "6 గంటల క్రితం", "7 గంటల క్రితం", "8 గంటల క్రితం", "10 గంటల క్రితం", "12 గంటల క్రితం", "1 రోజు క్రితం", "2 రోజుల క్రితం"];
+            return times[Math.floor(Math.random() * times.length)];
         }
-
-        // update Top headlines list
-        function updateTopList(filteredArray) {
-            const topContainer = document.getElementById("topHeadlinesList");
-            const topFive = filteredArray.slice(0, 5);
-            if (topFive.length === 0) {
-                topContainer.innerHTML = "<li class='text-xs text-gray-500'>వార్తలు లేవు</li>";
+        
+        function getRandomLikes() {
+            const likes = ["5.2K", "8.7K", "12.3K", "15.6K", "21.4K", "28.9K", "34.5K", "42.1K", "56.7K", "67.8K", "78.2K", "89.5K", "102K", "145K", "234K"];
+            return likes[Math.floor(Math.random() * likes.length)];
+        }
+        
+        const imageIds = [29, 96, 27, 42, 111, 4, 15, 55, 18, 76, 48, 33, 66, 44, 77, 88, 99, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130];
+        
+        let allNews = [];
+        let newsId = 1;
+        
+        // Generate 62 news items (ensuring 50+)
+        for (let i = 0; i < 62; i++) {
+            const category = categories[i % categories.length];
+            const titleList = titles[category];
+            const titleIndex = i % titleList.length;
+            const baseTitle = titleList[titleIndex];
+            const titleVariants = [
+                baseTitle,
+                baseTitle + " - ప్రత్యేక కథనం",
+                baseTitle + " - తాజా అప్డేట్",
+                baseTitle + " - విశ్లేషణ"
+            ];
+            const title = titleVariants[i % 4];
+            
+            let description = "";
+            if (category === "తెలంగాణ") {
+                description = `తెలంగాణ ప్రభుత్వం ${title} ముఖ్యమైన నిర్ణయాలు తీసుకుంది. ఈ నిర్ణయాల వల్ల రాష్ట్రంలో అభివృద్ధి వేగంగా సాగనుంది. ప్రజలకు ఊరట కలిగించే పథకాలను ప్రకటించారు. ముఖ్యమంత్రి ఈ మేరకు ప్రకటన చేశారు. త్వరలోనే పూర్తి వివరాలు వెల్లడిస్తామని అధికారులు తెలిపారు. అమలు కోసం ప్రత్యేక చర్యలు చేపట్టనున్నారు.`;
+            } else if (category === "సినిమా") {
+                description = `${title} విడుదలై ప్రేక్షకులను అలరిస్తోంది. నటీనటుల నటనకు ప్రశంసలు లభిస్తున్నాయి. బాక్సాఫీస్ వద్ద భారీ వసూళ్లు నమోదవుతున్నాయి. ప్రేక్షకులు సినిమాను ఆదరిస్తున్నారు. నిర్మాతలు పాతిక కోట్లకు పైగా వసూళ్లు లక్ష్యంగా పెట్టుకున్నారు. ఓటీటీ రైట్స్పై చర్చలు జరుగుతున్నాయి.`;
+            } else if (category === "క్రీడలు") {
+                description = `${title}లో టీమిండియా అద్భుత ప్రదర్శన చేసింది. కీలక ఆటగాళ్లు రాణిస్తున్నారు. తదుపరి మ్యాచ్లు కీలకంగా మారాయి. ఫ్యాన్స్ ఆసక్తిగా ఎదురుచూస్తున్నారు. కోచ్ ప్రత్యేక వ్యూహాలు రూపొందించారు. జట్టులో నూతన క్రీడాకారులకు అవకాశం లభించనుంది.`;
+            } else {
+                description = `${title}పై నిపుణులు తమ అభిప్రాయాలను వెల్లడించారు. ఈ నిర్ణయం వల్ల భవిష్యత్తులో మంచి ఫలితాలు ఉంటాయని అంచనా వేస్తున్నారు. ప్రభుత్వం తగిన చర్యలు తీసుకుంటుంది. ప్రజలు సానుకూలంగా స్పందిస్తున్నారు. కొత్త సంస్కరణలు అమలులోకి వస్తాయి. ఆర్థికాభివృద్ధి లక్ష్యంగా పనిచేస్తున్నారు.`;
+            }
+            
+            allNews.push({
+                id: newsId++,
+                title: title,
+                description: description.substring(0, 350),
+                category: category,
+                image: `https://picsum.photos/id/${imageIds[i % imageIds.length]}/800/1200`,
+                time: getRandomTime(),
+                likes: getRandomLikes(),
+                isTrending: i < 10 ? true : (i % 7 === 0)
+            });
+        }
+        
+        // Add specific unique news to ensure total > 50
+        const extraNews = [
+            { id: newsId++, title: "రాష్ట్రంలో కరెంట్ తగ్గింపు ప్రకటన - ఇండస్ట్రీకి ఊరట", description: "పారిశ్రామిక వినియోగదారులకు ప్రభుత్వం శుభవార్త చెప్పింది. విద్యుత్ ఛార్జీలలో తగ్గింపును ప్రకటించారు. దీంతో పరిశ్రమల వ్యయం తగ్గనుంది. ముఖ్యమంత్రి ఈ నెలాఖరులో మరిన్ని ప్రకటనలు చేస్తారని అంచనా. ఉత్పత్తి ఖర్చులు తగ్గి పోటీతత్వం పెరుగుతుందని నిపుణులు భావిస్తున్నారు. ప్రజలకు కూడా త్వరలో ఊరట లభించనుంది.", category: "తెలంగాణ", image: "https://picsum.photos/id/131/800/1200", time: "3 గంటల క్రితం", likes: "18.3K", isTrending: true },
+            { id: newsId++, title: "చిరంజీవి 100వ సినిమా ప్రారంభం - సెట్స్ పై ఘనంగా పూజలు", description: "మెగాస్టార్ చిరంజీవి 100వ సినిమా ప్రారంభోత్సవం ఘనంగా జరిగింది. బాలీవుడ్, టాలీవుడ్ ప్రముఖులు హాజరైయ్యారు. ఈ సినిమాకు తెలుగు సినిమా చరిత్రలో రికార్డు బడ్జెట్ కేటాయించారు. దర్శకత్వంలో ప్రముఖ దర్శకుడు ఉండనున్నారు. విడుదల తేదీపై త్వరలో ప్రకటన రానుంది. అభిమానులు ఎంతో ఆసక్తిగా ఎదురుచూస్తున్నారు.", category: "సినిమా", image: "https://picsum.photos/id/132/800/1200", time: "5 గంటల క్రితం", likes: "98.2K", isTrending: true },
+            { id: newsId++, title: "విజయవాడలో స్మార్ట్ సిటీ ప్రాజెక్టులు ఊపందుకున్నాయి", description: "విజయవాడ స్మార్ట్ సిటీ ప్రాజెక్టులకు కేంద్రం నిధులు మంజూరు చేసింది. కొత్త ఫ్లైఓవర్లు, రోడ్ల నిర్మాణానికి అనుమతులు లభించాయి. ఇంటెలిజెంట్ ట్రాఫిక్ సిస్టమ్ ఏర్పాటు చేయనున్నారు. ప్రజలకు మెరుగైన సౌకర్యాలు కల్పించే లక్ష్యంగా పనిచేస్తున్నారు. నగరాభివృద్ధికి ఇది మరో మైలురాయి. త్వరలో నిర్మాణాలు ప్రారంభం కానున్నాయి.", category: "ఆంధ్రప్రదేశ్", image: "https://picsum.photos/id/133/800/1200", time: "6 గంటల క్రితం", likes: "12.7K", isTrending: false }
+        ];
+        
+        allNews.push(...extraNews);
+        
+        let newsItems = [...allNews];
+        let currentLikeState = {};
+        let currentSaveState = {};
+        
+        const container = document.getElementById('reelsContainer');
+        const slideCounterSpan = document.getElementById('slideCounter');
+        const searchModal = document.getElementById('searchModal');
+        const searchInput = document.getElementById('searchInput');
+        const searchResults = document.getElementById('searchResults');
+        
+        newsItems.forEach(item => {
+            let likeNum = parseFloat(item.likes.replace('K', '')) || 0;
+            currentLikeState[item.id] = { liked: false, count: likeNum };
+            currentSaveState[item.id] = false;
+        });
+        
+        function formatLikes(count) {
+            if (count >= 1000) return (count / 1000).toFixed(1) + 'K';
+            return count.toString();
+        }
+        
+        function createReelElement(news, idx) {
+            const reelDiv = document.createElement('div');
+            reelDiv.className = 'news-reel';
+            reelDiv.setAttribute('data-id', news.id);
+            reelDiv.setAttribute('data-index', idx);
+            
+            const imageHalf = document.createElement('div');
+            imageHalf.className = 'image-half';
+            const img = document.createElement('img');
+            img.src = news.image;
+            img.className = 'news-image';
+            img.style.filter = 'blur(6px)';
+            img.onload = () => { img.style.filter = 'none'; img.style.transition = 'filter 0.2s'; };
+            imageHalf.appendChild(img);
+            
+            const contentHalf = document.createElement('div');
+            contentHalf.className = 'content-half';
+            
+            const categoryBadge = document.createElement('div');
+            categoryBadge.className = 'category-badge';
+            categoryBadge.innerHTML = `<i class="fas fa-fire" style="font-size: 9px;"></i> ${news.category}`;
+            
+            const titleEl = document.createElement('div');
+            titleEl.className = 'news-title';
+            titleEl.innerText = news.title;
+            
+            const descEl = document.createElement('div');
+            descEl.className = 'news-desc';
+            descEl.innerText = news.description;
+            
+            const metaDiv = document.createElement('div');
+            metaDiv.className = 'meta-info';
+            metaDiv.innerHTML = `<span><i class="far fa-clock"></i> ${news.time}</span>` + (news.isTrending ? `<span class="trending-badge"><i class="fas fa-chart-line"></i> ట్రెండింగ్</span>` : '');
+            
+            const actionRow = document.createElement('div');
+            actionRow.className = 'action-row';
+            
+            const likeItem = document.createElement('div');
+            likeItem.className = 'action-item';
+            likeItem.innerHTML = `<i class="far fa-heart"></i><span>${formatLikes(currentLikeState[news.id].count)}</span>`;
+            
+            const commentItem = document.createElement('div');
+            commentItem.className = 'action-item';
+            commentItem.innerHTML = `<i class="far fa-comment-dots"></i><span>కామెంట్</span>`;
+            
+            const shareItem = document.createElement('div');
+            shareItem.className = 'action-item';
+            shareItem.innerHTML = `<i class="fas fa-share-alt"></i><span>షేర్</span>`;
+            
+            const saveItem = document.createElement('div');
+            saveItem.className = 'action-item';
+            saveItem.innerHTML = `<i class="far fa-bookmark"></i><span>సేవ్</span>`;
+            
+            likeItem.onclick = (e) => {
+                e.stopPropagation();
+                const state = currentLikeState[news.id];
+                if (!state.liked) {
+                    state.liked = true;
+                    state.count += 1;
+                    likeItem.innerHTML = `<i class="fas fa-heart" style="color:#E11D48;"></i><span>${formatLikes(state.count)}</span>`;
+                } else {
+                    state.liked = false;
+                    state.count -= 1;
+                    likeItem.innerHTML = `<i class="far fa-heart"></i><span>${formatLikes(state.count)}</span>`;
+                }
+            };
+            
+            commentItem.onclick = (e) => {
+                e.stopPropagation();
+                alert(`💬 "${news.title}"\nకామెంట్ల విభాగం త్వరలో అందుబాటులోకి వస్తుంది.`);
+            };
+            
+            shareItem.onclick = (e) => {
+                e.stopPropagation();
+                alert(`🔗 "${news.title}" షేర్ చేయబడింది!\nలింక్: https://rstsnews.com/share/${news.id}`);
+            };
+            
+            saveItem.onclick = (e) => {
+                e.stopPropagation();
+                if (!currentSaveState[news.id]) {
+                    currentSaveState[news.id] = true;
+                    saveItem.innerHTML = `<i class="fas fa-bookmark" style="color:#F59E0B;"></i><span>సేవ్</span>`;
+                } else {
+                    currentSaveState[news.id] = false;
+                    saveItem.innerHTML = `<i class="far fa-bookmark"></i><span>సేవ్</span>`;
+                }
+            };
+            
+            actionRow.append(likeItem, commentItem, shareItem, saveItem);
+            contentHalf.append(categoryBadge, titleEl, descEl, metaDiv, actionRow);
+            reelDiv.append(imageHalf, contentHalf);
+            return reelDiv;
+        }
+        
+        function renderAllReels() {
+            container.innerHTML = '';
+            newsItems.forEach((news, idx) => container.appendChild(createReelElement(news, idx)));
+            updateCounter();
+        }
+        
+        function updateCounter() {
+            const total = newsItems.length;
+            const visibleIndex = getCurrentVisibleIndex();
+            slideCounterSpan.innerText = `${visibleIndex + 1}/${total}`;
+        }
+        
+        function getCurrentVisibleIndex() {
+            const reels = document.querySelectorAll('.news-reel');
+            if (!reels.length) return 0;
+            const containerRect = container.getBoundingClientRect();
+            let maxIndex = 0, maxArea = 0;
+            reels.forEach((reel, i) => {
+                const rect = reel.getBoundingClientRect();
+                const visibleTop = Math.max(rect.top, containerRect.top);
+                const visibleBottom = Math.min(rect.bottom, containerRect.bottom);
+                const area = Math.max(0, visibleBottom - visibleTop);
+                if (area > maxArea) { maxArea = area; maxIndex = i; }
+            });
+            return maxIndex;
+        }
+        
+        function performSearch(query) {
+            if (!query.trim()) {
+                searchResults.innerHTML = '<div class="text-center text-gray-400 p-4">🔍 న్యూస్ సెర్చ్ చేయండి</div>';
                 return;
             }
-            topContainer.innerHTML = topFive.map(item => `
-                <li class="flex gap-2 items-start">
-                    <i class="fas fa-circle text-[6px] text-rsts-primary mt-1.5"></i>
-                    <span class="text-sm font-medium text-gray-700 line-clamp-2 cursor-pointer hover:text-rsts-primary transition">${item.title}</span>
-                </li>
-            `).join('');
-        }
-
-        // update hero using first trending or first element
-        function updateHeroWithFiltered(filtered) {
-            if (!filtered.length) return;
-            const featuredNews = filtered.find(n => n.trending) || filtered[0];
-            document.getElementById("heroImg").src = featuredNews.image;
-            document.getElementById("heroTitle").innerText = featuredNews.title;
-            document.getElementById("heroDesc").innerText = featuredNews.desc;
-        }
-
-        // render news grid
-        function renderNewsGrid(filteredNews) {
-            const grid = document.getElementById("newsGrid");
-            const itemsToShow = filteredNews.slice(0, displayLimit);
-            if (itemsToShow.length === 0) {
-                grid.innerHTML = `<div class="col-span-full text-center py-12 bg-white rounded-xl"><i class="fas fa-newspaper text-gray-300 text-5xl mb-2"></i><p class="text-gray-500">సరిపోలే వార్తలు లేవు.</p></div>`;
-                document.getElementById("loadMoreBtn").style.display = "none";
+            const filtered = allNews.filter(n => n.title.toLowerCase().includes(query.toLowerCase()) || n.description.toLowerCase().includes(query.toLowerCase()));
+            if (filtered.length === 0) {
+                searchResults.innerHTML = '<div class="text-center text-gray-400 p-4">😞 వార్తలు కనుగొనబడలేదు</div>';
                 return;
             }
-            grid.innerHTML = itemsToShow.map(article => `
-                <div class="news-card bg-white rounded-xl overflow-hidden shadow-sm border border-gray-100 flex flex-col h-full">
-                    <img src="${article.image}" alt="news" class="h-44 w-full object-cover">
-                    <div class="p-4 flex flex-col flex-grow">
-                        <div class="flex justify-between items-center mb-2">
-                            <span class="text-[11px] font-semibold text-rsts-primary bg-red-50 px-2 py-0.5 rounded-full">${article.category}</span>
-                            <span class="text-[10px] text-gray-400"><i class="far fa-clock"></i> ${article.time}</span>
-                        </div>
-                        <h3 class="font-bold text-gray-800 text-base leading-tight line-clamp-2">${article.title}</h3>
-                        <p class="text-gray-500 text-xs mt-1 line-clamp-2">${article.desc.substring(0, 85)}...</p>
-                        <div class="mt-3 flex items-center justify-between border-t border-gray-50 pt-2">
-                            <span class="text-rsts-primary text-xs font-medium flex items-center gap-1">చదవండి <i class="fas fa-angle-right"></i></span>
-                            <i class="far fa-bookmark text-gray-300 text-sm"></i>
-                        </div>
-                    </div>
+            searchResults.innerHTML = filtered.map(n => `
+                <div class="search-result-item" data-id="${n.id}">
+                    <div class="font-bold text-white text-sm">${n.title}</div>
+                    <div class="text-gray-300 text-xs mt-1 line-clamp-2">${n.description.substring(0, 80)}...</div>
+                    <div class="text-rsts-primary text-xs mt-1">${n.category}</div>
                 </div>
             `).join('');
-            const loadBtn = document.getElementById("loadMoreBtn");
-            if (filteredNews.length > displayLimit) loadBtn.style.display = "flex";
-            else loadBtn.style.display = "none";
-        }
-
-        function renderAll() {
-            const filteredData = getFilteredNews();
-            updateTopList(filteredData);
-            updateHeroWithFiltered(filteredData);
-            renderNewsGrid(filteredData);
-            // update section dynamic title
-            const secTitle = document.getElementById("dynamicSectionTitle");
-            if (currentCategory === "all") secTitle.innerText = "తాజా వార్తలు";
-            else secTitle.innerText = `${currentCategory} : ప్రత్యేక కథనాలు`;
-        }
-
-        // category active class for nav
-        function setActiveCatLink(category) {
-            document.querySelectorAll('.cat-link').forEach(link => {
-                const linkCat = link.getAttribute('data-cat');
-                if ((category === "all" && linkCat === "home") || (linkCat === category)) {
-                    link.classList.add('cat-active');
-                } else {
-                    link.classList.remove('cat-active');
-                }
+            document.querySelectorAll('.search-result-item').forEach(el => {
+                el.addEventListener('click', () => {
+                    const id = parseInt(el.dataset.id);
+                    const targetIndex = newsItems.findIndex(n => n.id === id);
+                    if (targetIndex !== -1) {
+                        const targetReel = document.querySelectorAll('.news-reel')[targetIndex];
+                        if (targetReel) targetReel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                        searchModal.classList.remove('active');
+                        setTimeout(() => updateCounter(), 300);
+                    }
+                });
             });
         }
-
-        // event handlers
-        document.querySelectorAll('.cat-link').forEach(link => {
-            link.addEventListener('click', (e) => {
-                e.preventDefault();
-                let chosen = link.getAttribute('data-cat');
-                if (chosen === "home") currentCategory = "all";
-                else currentCategory = chosen;
-                searchQuery = "";
-                document.getElementById("searchInput").value = "";
-                const mobileSearch = document.getElementById("mobileSearchInput");
-                if (mobileSearch) mobileSearch.value = "";
-                displayLimit = 9;
-                setActiveCatLink(currentCategory);
-                renderAll();
-            });
+        
+        document.getElementById('searchIcon').onclick = () => searchModal.classList.add('active');
+        document.getElementById('closeSearch').onclick = () => searchModal.classList.remove('active');
+        searchInput.addEventListener('input', (e) => performSearch(e.target.value));
+        
+        let scrollTimeout;
+        container.addEventListener('scroll', () => {
+            if (scrollTimeout) clearTimeout(scrollTimeout);
+            scrollTimeout = setTimeout(() => updateCounter(), 80);
         });
-
-        // filter chips
-        document.querySelectorAll('.filter-chip').forEach(chip => {
-            chip.addEventListener('click', (e) => {
-                const filterVal = chip.getAttribute('data-filter');
-                if (filterVal === "all") currentCategory = "all";
-                else currentCategory = filterVal;
-                searchQuery = "";
-                document.getElementById("searchInput").value = "";
-                if (document.getElementById("mobileSearchInput")) document.getElementById("mobileSearchInput").value = "";
-                displayLimit = 9;
-                setActiveCatLink(currentCategory);
-                renderAll();
-                // update active chip styles
-                document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('bg-rsts-primary', 'text-white'));
-                document.querySelectorAll('.filter-chip').forEach(c => c.classList.add('bg-gray-100', 'text-gray-700'));
-                chip.classList.remove('bg-gray-100', 'text-gray-700');
-                chip.classList.add('bg-rsts-primary', 'text-white');
-            });
-        });
-
-        // search desktop & mobile sync
-        const desktopSearch = document.getElementById("searchInput");
-        const mobileSearchInput = document.getElementById("mobileSearchInput");
-        function handleSearch(value) {
-            searchQuery = value;
-            displayLimit = 9;
-            renderAll();
-            if (currentCategory !== "all") setActiveCatLink(currentCategory);
-            else setActiveCatLink("all");
-        }
-        if (desktopSearch) desktopSearch.addEventListener("input", (e) => handleSearch(e.target.value));
-        if (mobileSearchInput) mobileSearchInput.addEventListener("input", (e) => handleSearch(e.target.value));
-
-        // mobile search drawer toggle
-        const mobileIcon = document.getElementById("mobileSearchIcon");
-        const drawer = document.getElementById("mobileSearchDrawer");
-        if (mobileIcon) {
-            mobileIcon.addEventListener("click", () => {
-                drawer.classList.toggle("hidden");
-            });
-        }
-
-        document.getElementById("loadMoreBtn").addEventListener("click", () => {
-            displayLimit += 6;
-            renderAll();
-        });
-
-        // initial load
-        setActiveCatLink("all");
-        renderAll();
+        container.addEventListener('scrollend', () => updateCounter());
+        
+        renderAllReels();
+        setTimeout(() => updateCounter(), 150);
+        window.addEventListener('resize', () => updateCounter());
+        
+        console.log(`RSTS Scroll Loaded - Total News: ${newsItems.length}`);
     </script>
 </body>
 </html>

@@ -1,9 +1,11 @@
 <!DOCTYPE html>
 <html lang="te">
+
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-    <title>RSTS Scroll | 50+ తాజా వార్తలు - వే2న్యూస్ స్టయిల్</title>
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>RSTS Scroll | 50+ తాజా వార్తలు</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {
@@ -20,7 +22,8 @@
             }
         }
     </script>
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Telugu:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Telugu:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
     <style>
         * {
@@ -29,6 +32,7 @@
             box-sizing: border-box;
             -webkit-tap-highlight-color: transparent;
         }
+
         body {
             font-family: 'Noto Sans Telugu', 'Segoe UI', sans-serif;
             background: #000;
@@ -37,7 +41,7 @@
             width: 100%;
             height: 100%;
         }
-        
+
         .reels-container {
             height: 100vh;
             width: 100%;
@@ -46,11 +50,11 @@
             scroll-behavior: smooth;
             -webkit-overflow-scrolling: touch;
         }
-        
+
         .reels-container::-webkit-scrollbar {
             display: none;
         }
-        
+
         .news-reel {
             scroll-snap-align: start;
             scroll-snap-stop: always;
@@ -62,21 +66,21 @@
             flex-direction: column;
             overflow: hidden;
         }
-        
+
         .image-half {
             flex: 1;
             position: relative;
-            min-height: 45%;
+            min-height: 25%;
             background: #1a1a1a;
             overflow: hidden;
         }
-        
+
         .news-image {
             width: 100%;
             height: 100%;
             object-fit: cover;
         }
-        
+
         .content-half {
             flex: 1;
             background: white;
@@ -86,12 +90,12 @@
             justify-content: space-between;
             border-top-left-radius: 20px;
             border-top-right-radius: 20px;
-            margin-top: -12px;
+            margin-top: -20px;
             position: relative;
             z-index: 2;
-            box-shadow: 0 -4px 12px rgba(0,0,0,0.08);
+            box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.08);
         }
-        
+
         .category-badge {
             display: inline-flex;
             align-items: center;
@@ -105,7 +109,7 @@
             width: fit-content;
             margin-bottom: 0.6rem;
         }
-        
+
         .news-title {
             font-size: 1.5rem;
             font-weight: 800;
@@ -113,7 +117,7 @@
             color: #1f2937;
             margin-bottom: 0.5rem;
         }
-        
+
         .news-desc {
             font-size: 0.88rem;
             line-height: 1.5;
@@ -124,7 +128,7 @@
             -webkit-box-orient: vertical;
             overflow: hidden;
         }
-        
+
         .meta-info {
             display: flex;
             align-items: center;
@@ -134,7 +138,7 @@
             margin-bottom: 1rem;
             flex-wrap: wrap;
         }
-        
+
         .trending-badge {
             background: #fee2e2;
             color: #E11D48;
@@ -143,7 +147,7 @@
             font-weight: 600;
             font-size: 0.6rem;
         }
-        
+
         .action-row {
             display: flex;
             align-items: center;
@@ -153,7 +157,7 @@
             padding-top: 0.6rem;
             border-top: 1px solid #f0f0f0;
         }
-        
+
         .action-item {
             display: flex;
             flex-direction: column;
@@ -165,22 +169,22 @@
             padding: 0.25rem 0.5rem;
             border-radius: 2rem;
         }
-        
+
         .action-item:active {
             transform: scale(0.92);
         }
-        
+
         .action-item i {
             font-size: 1.3rem;
             color: #6b7280;
         }
-        
+
         .action-item span {
             font-size: 0.6rem;
             font-weight: 600;
             color: #6b7280;
         }
-        
+
         .reels-header {
             position: fixed;
             top: 12px;
@@ -193,59 +197,83 @@
             z-index: 50;
             pointer-events: none;
         }
-        
+
         .logo-area {
             pointer-events: auto;
-            background: rgba(0,0,0,0.6);
+            background: rgba(0, 0, 0, 0.6);
             backdrop-filter: blur(8px);
             padding: 6px 14px;
             border-radius: 40px;
         }
-        
+
         .logo-text {
             font-weight: 800;
             font-size: 1rem;
             color: white;
         }
-        
+
         .logo-text span {
             color: #E11D48;
         }
-        
+
         .status-icons {
             pointer-events: auto;
             display: flex;
+            align-items: center;
             gap: 12px;
-            background: rgba(0,0,0,0.5);
+            background: rgba(0, 0, 0, 0.5);
             backdrop-filter: blur(8px);
             padding: 6px 12px;
             border-radius: 40px;
         }
-        
+
         .status-icons i {
             color: white;
             font-size: 0.9rem;
             cursor: pointer;
         }
-        
+
+        /* Account Icon Style */
+        .account-icon {
+            background: linear-gradient(135deg, #E11D48, #ff6b6b);
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .account-icon i {
+            font-size: 0.85rem;
+            color: white;
+            margin: 0;
+        }
+
+        .account-icon:hover {
+            transform: scale(1.05);
+        }
+
         .search-modal {
             position: fixed;
             top: 0;
             left: 0;
             right: 0;
             bottom: 0;
-            background: rgba(0,0,0,0.95);
+            background: rgba(0, 0, 0, 0.95);
             z-index: 100;
             padding: 60px 20px 20px;
             transform: translateY(-100%);
             transition: transform 0.3s ease;
             backdrop-filter: blur(12px);
         }
-        
+
         .search-modal.active {
             transform: translateY(0);
         }
-        
+
         .search-input-wrapper {
             background: white;
             border-radius: 50px;
@@ -255,7 +283,7 @@
             gap: 12px;
             margin-bottom: 24px;
         }
-        
+
         .search-input-wrapper input {
             flex: 1;
             padding: 12px 0;
@@ -265,21 +293,21 @@
             background: transparent;
             font-family: inherit;
         }
-        
+
         .search-results {
             max-height: 70vh;
             overflow-y: auto;
             color: white;
         }
-        
+
         .search-result-item {
-            background: rgba(255,255,255,0.1);
+            background: rgba(255, 255, 255, 0.1);
             border-radius: 16px;
             padding: 12px;
             margin-bottom: 12px;
             cursor: pointer;
         }
-        
+
         .close-search {
             position: absolute;
             top: 20px;
@@ -288,12 +316,57 @@
             font-size: 24px;
             cursor: pointer;
         }
-        
+
+        .filter-dropdown {
+            position: relative;
+            display: inline-block;
+            cursor: pointer;
+        }
+
+        .filter-menu {
+            position: absolute;
+            top: 35px;
+            right: 0;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+            min-width: 150px;
+            z-index: 100;
+            display: none;
+            overflow: hidden;
+        }
+
+        .filter-menu.show {
+            display: block;
+        }
+
+        .filter-option {
+            padding: 12px 20px;
+            font-size: 14px;
+            color: #333;
+            transition: all 0.2s ease;
+            cursor: pointer;
+            border-bottom: 1px solid #eee;
+        }
+
+        .filter-option:last-child {
+            border-bottom: none;
+        }
+
+        .filter-option:hover {
+            background: #f5f5f5;
+        }
+
+        .filter-option.active {
+            background: #E11D48;
+            color: white;
+        }
+
         .slide-counter {
             position: fixed;
             bottom: 20px;
             right: 16px;
-            background: rgba(0,0,0,0.6);
+            background: rgba(0, 0, 0, 0.6);
             backdrop-filter: blur(8px);
             padding: 5px 12px;
             border-radius: 40px;
@@ -304,14 +377,264 @@
             pointer-events: none;
             font-family: monospace;
         }
-        
+
+        .toast-message {
+            position: fixed;
+            bottom: 80px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(8px);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            z-index: 10000;
+            transition: transform 0.3s ease;
+            white-space: nowrap;
+            font-weight: 500;
+        }
+
+        .toast-message.show {
+            transform: translateX(-50%) translateY(0);
+        }
+
+        .share-modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(5px);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .share-modal-content {
+            background: white;
+            border-radius: 28px;
+            width: 85%;
+            max-width: 360px;
+            overflow: hidden;
+            animation: modalPop 0.2s ease;
+        }
+
+        @keyframes modalPop {
+            from {
+                transform: scale(0.95);
+                opacity: 0;
+            }
+
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        .share-modal-header {
+            padding: 16px;
+            border-bottom: 1px solid #f0f0f0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 700;
+        }
+
+        .share-options {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+            padding: 20px;
+        }
+
+        .share-option {
+            text-align: center;
+            cursor: pointer;
+            padding: 8px;
+            border-radius: 16px;
+            transition: background 0.2s;
+        }
+
+        .share-option i {
+            font-size: 32px;
+            display: block;
+            margin-bottom: 6px;
+        }
+
+        .share-option span {
+            font-size: 11px;
+            font-weight: 500;
+            color: #374151;
+        }
+
+        .share-url {
+            padding: 12px 16px 20px;
+            display: flex;
+            gap: 8px;
+            border-top: 1px solid #f0f0f0;
+        }
+
+        .share-url input {
+            flex: 1;
+            padding: 10px 12px;
+            border: 1px solid #ddd;
+            border-radius: 30px;
+            font-size: 12px;
+            background: #f9fafb;
+        }
+
+        .share-url button {
+            background: #E11D48;
+            color: white;
+            border: none;
+            padding: 0 18px;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 12px;
+            cursor: pointer;
+        }
+
+        .comment-modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(5px);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .comment-modal-content {
+            background: white;
+            border-radius: 28px;
+            width: 90%;
+            max-width: 420px;
+            max-height: 80vh;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .comment-modal-header {
+            padding: 16px;
+            border-bottom: 1px solid #f0f0f0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 700;
+        }
+
+        .comment-list {
+            flex: 1;
+            overflow-y: auto;
+            padding: 12px;
+        }
+
+        .comment-item {
+            display: flex;
+            gap: 12px;
+            padding: 12px;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .comment-avatar i {
+            font-size: 36px;
+            color: #E11D48;
+        }
+
+        .comment-content {
+            flex: 1;
+        }
+
+        .comment-name {
+            font-weight: 700;
+            font-size: 14px;
+            margin-bottom: 4px;
+        }
+
+        .comment-text {
+            font-size: 13px;
+            color: #374151;
+            margin-bottom: 4px;
+        }
+
+        .comment-time {
+            font-size: 10px;
+            color: #9ca3af;
+        }
+
+        .no-comments {
+            text-align: center;
+            padding: 30px;
+            color: #9ca3af;
+        }
+
+        .comment-input-area {
+            padding: 16px;
+            border-top: 1px solid #f0f0f0;
+            background: white;
+        }
+
+        .comment-input-area input,
+        .comment-input-area textarea {
+            width: 100%;
+            padding: 10px 14px;
+            border: 1px solid #e5e7eb;
+            border-radius: 20px;
+            margin-bottom: 8px;
+            font-size: 13px;
+            font-family: inherit;
+        }
+
+        .comment-input-area textarea {
+            resize: none;
+            border-radius: 20px;
+        }
+
+        .comment-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 12px;
+        }
+
+        .char-count {
+            color: #9ca3af;
+        }
+
+        #submitCommentBtn {
+            background: #E11D48;
+            color: white;
+            border: none;
+            padding: 8px 18px;
+            border-radius: 30px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
         @media (max-width: 480px) {
-            .news-title { font-size: 1.25rem; }
-            .content-half { padding: 1rem; }
-            .action-item i { font-size: 1.2rem; }
+            .news-title {
+                font-size: 1.25rem;
+            }
+
+            .content-half {
+                padding: 1rem;
+            }
+
+            .action-item i {
+                font-size: 1.2rem;
+            }
         }
     </style>
 </head>
+
 <body>
 
     <div class="reels-header">
@@ -320,10 +643,21 @@
         </div>
         <div class="status-icons">
             <i class="fas fa-search" id="searchIcon"></i>
-            <i class="fas fa-sliders-h"></i>
+            <div class="filter-dropdown">
+                <i class="fas fa-sliders-h" id="filterIcon"></i>
+                <div class="filter-menu" id="filterMenu">
+                    <div class="filter-option active" data-filter="all">All News</div>
+                    <div class="filter-option" data-filter="today">Today's News</div>
+                </div>
+            </div>
+            <div class="account-icon"  >
+                <a href="./PROFILE/profile.html">
+                    <i class="fas fa-user-circle"></i>
+                </a>
+            </div>
         </div>
     </div>
-    
+
     <div class="search-modal" id="searchModal">
         <i class="fas fa-times close-search" id="closeSearch"></i>
         <div class="search-input-wrapper">
@@ -334,12 +668,12 @@
             <div class="text-center text-gray-400 p-4">🔍 న్యూస్ సెర్చ్ చేయండి</div>
         </div>
     </div>
-    
+
     <div class="slide-counter" id="slideCounter">1/62</div>
     <div class="reels-container" id="reelsContainer"></div>
 
     <script>
-        // ====================== 50+ NEWS DATA GENERATED ======================
+        // ====================== 50+ NEWS DATA ======================
         const categories = ["తెలంగాణ", "ఆంధ్రప్రదేశ్", "సినిమా", "క్రీడలు", "జాతీయ", "అంతర్జాతీయ", "టెక్నాలజీ", "బిజినెస్"];
         const titles = {
             "తెలంగాణ": ["తెలంగాణలో కొత్త పథకం ప్రారంభం", "హైదరాబాద్ మెట్రో విస్తరణ", "కాకతీయ సంస్కృతి పునరుజ్జీవనం", "తెలంగాణలో మహిళా సాధికారత", "ఉమ్మడి జిల్లాలో అభివృద్ధి పనులు", "తెలంగాణలో నూతన మెడికల్ కళాశాలలు", "వరంగల్ లో పర్యాటక ప్రాజెక్టు"],
@@ -351,257 +685,121 @@
             "టెక్నాలజీ": ["ఆర్టిఫిషియల్ ఇంటెలిజెన్స్ లో భారత పురోగతి", "స్మార్ట్ఫోన్ కొత్త మోడల్ లాంచ్", "సైబర్ సెక్యూరిటీ కొత్త చర్యలు", "గగన్ స్వదేశీ నావిగేషన్ సిస్టమ్", "స్పేస్ టెక్నాలజీ లో అడ్వాన్స్ మెంట్"],
             "బిజినెస్": ["స్టాక్ మార్కెట్ ర్యాలీ", "కంపెనీల త్రైమాసిక ఫలితాలు", "ఎగుమతులు పెరుగుదల", "కొత్త స్టార్టప్ పాలసీలు", "బ్యాంకింగ్ రంగంలో మార్పులు"]
         };
-        
-        function getRandomTime() {
-            const times = ["1 గంట క్రితం", "2 గంటల క్రితం", "3 గంటల క్రితం", "4 గంటల క్రితం", "5 గంటల క్రితం", "6 గంటల క్రితం", "7 గంటల క్రితం", "8 గంటల క్రితం", "10 గంటల క్రితం", "12 గంటల క్రితం", "1 రోజు క్రితం", "2 రోజుల క్రితం"];
-            return times[Math.floor(Math.random() * times.length)];
-        }
-        
-        function getRandomLikes() {
-            const likes = ["5.2K", "8.7K", "12.3K", "15.6K", "21.4K", "28.9K", "34.5K", "42.1K", "56.7K", "67.8K", "78.2K", "89.5K", "102K", "145K", "234K"];
-            return likes[Math.floor(Math.random() * likes.length)];
-        }
-        
+
+        function getRandomTime() { const times = ["1 గంట క్రితం", "2 గంటల క్రితం", "3 గంటల క్రితం", "5 గంటల క్రితం", "8 గంటల క్రితం", "12 గంటల క్రితం", "1 రోజు క్రితం"]; return times[Math.floor(Math.random() * times.length)]; }
+        function getRandomLikes() { const likes = ["5.2K", "8.7K", "12.3K", "21.4K", "34.5K", "56.7K", "89.5K", "145K"]; return likes[Math.floor(Math.random() * likes.length)]; }
         const imageIds = [29, 96, 27, 42, 111, 4, 15, 55, 18, 76, 48, 33, 66, 44, 77, 88, 99, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130];
-        
+
         let allNews = [];
         let newsId = 1;
-        
-        // Generate 62 news items (ensuring 50+)
         for (let i = 0; i < 62; i++) {
             const category = categories[i % categories.length];
             const titleList = titles[category];
-            const titleIndex = i % titleList.length;
-            const baseTitle = titleList[titleIndex];
-            const titleVariants = [
-                baseTitle,
-                baseTitle + " - ప్రత్యేక కథనం",
-                baseTitle + " - తాజా అప్డేట్",
-                baseTitle + " - విశ్లేషణ"
-            ];
-            const title = titleVariants[i % 4];
-            
-            let description = "";
-            if (category === "తెలంగాణ") {
-                description = `తెలంగాణ ప్రభుత్వం ${title} ముఖ్యమైన నిర్ణయాలు తీసుకుంది. ఈ నిర్ణయాల వల్ల రాష్ట్రంలో అభివృద్ధి వేగంగా సాగనుంది. ప్రజలకు ఊరట కలిగించే పథకాలను ప్రకటించారు. ముఖ్యమంత్రి ఈ మేరకు ప్రకటన చేశారు. త్వరలోనే పూర్తి వివరాలు వెల్లడిస్తామని అధికారులు తెలిపారు. అమలు కోసం ప్రత్యేక చర్యలు చేపట్టనున్నారు.`;
-            } else if (category === "సినిమా") {
-                description = `${title} విడుదలై ప్రేక్షకులను అలరిస్తోంది. నటీనటుల నటనకు ప్రశంసలు లభిస్తున్నాయి. బాక్సాఫీస్ వద్ద భారీ వసూళ్లు నమోదవుతున్నాయి. ప్రేక్షకులు సినిమాను ఆదరిస్తున్నారు. నిర్మాతలు పాతిక కోట్లకు పైగా వసూళ్లు లక్ష్యంగా పెట్టుకున్నారు. ఓటీటీ రైట్స్పై చర్చలు జరుగుతున్నాయి.`;
-            } else if (category === "క్రీడలు") {
-                description = `${title}లో టీమిండియా అద్భుత ప్రదర్శన చేసింది. కీలక ఆటగాళ్లు రాణిస్తున్నారు. తదుపరి మ్యాచ్లు కీలకంగా మారాయి. ఫ్యాన్స్ ఆసక్తిగా ఎదురుచూస్తున్నారు. కోచ్ ప్రత్యేక వ్యూహాలు రూపొందించారు. జట్టులో నూతన క్రీడాకారులకు అవకాశం లభించనుంది.`;
-            } else {
-                description = `${title}పై నిపుణులు తమ అభిప్రాయాలను వెల్లడించారు. ఈ నిర్ణయం వల్ల భవిష్యత్తులో మంచి ఫలితాలు ఉంటాయని అంచనా వేస్తున్నారు. ప్రభుత్వం తగిన చర్యలు తీసుకుంటుంది. ప్రజలు సానుకూలంగా స్పందిస్తున్నారు. కొత్త సంస్కరణలు అమలులోకి వస్తాయి. ఆర్థికాభివృద్ధి లక్ష్యంగా పనిచేస్తున్నారు.`;
-            }
-            
+            const title = titleList[i % titleList.length] + (i % 3 === 0 ? " - అప్డేట్" : "");
+            let description = `${title}పై ప్రత్యేక కథనం. ప్రజలకు ఊరట కలిగించే ఈ నిర్ణయం వల్ల రాష్ట్రంలో అభివృద్ధి వేగంగా సాగనుంది. అధికారులు త్వరలో పూర్తి వివరాలు వెల్లడిస్తారు. ప్రజలు సానుకూలంగా స్పందిస్తున్నారు.`;
             allNews.push({
-                id: newsId++,
-                title: title,
-                description: description.substring(0, 350),
-                category: category,
-                image: `https://picsum.photos/id/${imageIds[i % imageIds.length]}/800/1200`,
-                time: getRandomTime(),
-                likes: getRandomLikes(),
-                isTrending: i < 10 ? true : (i % 7 === 0)
+                id: newsId++, title, description: description.substring(0, 300), category, image: `https://picsum.photos/id/${imageIds[i % imageIds.length]}/800/1200`,
+                time: getRandomTime(), likes: getRandomLikes(), isTrending: i < 12 || i % 7 === 0
             });
         }
-        
-        // Add specific unique news to ensure total > 50
         const extraNews = [
-            { id: newsId++, title: "రాష్ట్రంలో కరెంట్ తగ్గింపు ప్రకటన - ఇండస్ట్రీకి ఊరట", description: "పారిశ్రామిక వినియోగదారులకు ప్రభుత్వం శుభవార్త చెప్పింది. విద్యుత్ ఛార్జీలలో తగ్గింపును ప్రకటించారు. దీంతో పరిశ్రమల వ్యయం తగ్గనుంది. ముఖ్యమంత్రి ఈ నెలాఖరులో మరిన్ని ప్రకటనలు చేస్తారని అంచనా. ఉత్పత్తి ఖర్చులు తగ్గి పోటీతత్వం పెరుగుతుందని నిపుణులు భావిస్తున్నారు. ప్రజలకు కూడా త్వరలో ఊరట లభించనుంది.", category: "తెలంగాణ", image: "https://picsum.photos/id/131/800/1200", time: "3 గంటల క్రితం", likes: "18.3K", isTrending: true },
-            { id: newsId++, title: "చిరంజీవి 100వ సినిమా ప్రారంభం - సెట్స్ పై ఘనంగా పూజలు", description: "మెగాస్టార్ చిరంజీవి 100వ సినిమా ప్రారంభోత్సవం ఘనంగా జరిగింది. బాలీవుడ్, టాలీవుడ్ ప్రముఖులు హాజరైయ్యారు. ఈ సినిమాకు తెలుగు సినిమా చరిత్రలో రికార్డు బడ్జెట్ కేటాయించారు. దర్శకత్వంలో ప్రముఖ దర్శకుడు ఉండనున్నారు. విడుదల తేదీపై త్వరలో ప్రకటన రానుంది. అభిమానులు ఎంతో ఆసక్తిగా ఎదురుచూస్తున్నారు.", category: "సినిమా", image: "https://picsum.photos/id/132/800/1200", time: "5 గంటల క్రితం", likes: "98.2K", isTrending: true },
-            { id: newsId++, title: "విజయవాడలో స్మార్ట్ సిటీ ప్రాజెక్టులు ఊపందుకున్నాయి", description: "విజయవాడ స్మార్ట్ సిటీ ప్రాజెక్టులకు కేంద్రం నిధులు మంజూరు చేసింది. కొత్త ఫ్లైఓవర్లు, రోడ్ల నిర్మాణానికి అనుమతులు లభించాయి. ఇంటెలిజెంట్ ట్రాఫిక్ సిస్టమ్ ఏర్పాటు చేయనున్నారు. ప్రజలకు మెరుగైన సౌకర్యాలు కల్పించే లక్ష్యంగా పనిచేస్తున్నారు. నగరాభివృద్ధికి ఇది మరో మైలురాయి. త్వరలో నిర్మాణాలు ప్రారంభం కానున్నాయి.", category: "ఆంధ్రప్రదేశ్", image: "https://picsum.photos/id/133/800/1200", time: "6 గంటల క్రితం", likes: "12.7K", isTrending: false }
+            { id: newsId++, title: "రాష్ట్రంలో కరెంట్ తగ్గింపు ప్రకటన", description: "పారిశ్రామిక వినియోగదారులకు ప్రభుత్వం శుభవార్త. విద్యుత్ ఛార్జీలలో తగ్గింపు.", category: "తెలంగాణ", image: "https://picsum.photos/id/131/800/1200", time: "3 గంటల క్రితం", likes: "18.3K", isTrending: true },
+            { id: newsId++, title: "చిరంజీవి 100వ సినిమా ప్రారంభం", description: "మెగాస్టార్ చిరంజీవి 100వ సినిమా ప్రారంభోత్సవం ఘనంగా జరిగింది.", category: "సినిమా", image: "https://picsum.photos/id/132/800/1200", time: "5 గంటల క్రితం", likes: "98.2K", isTrending: true }
         ];
-        
         allNews.push(...extraNews);
-        
         let newsItems = [...allNews];
         let currentLikeState = {};
-        let currentSaveState = {};
-        
-        const container = document.getElementById('reelsContainer');
-        const slideCounterSpan = document.getElementById('slideCounter');
-        const searchModal = document.getElementById('searchModal');
-        const searchInput = document.getElementById('searchInput');
-        const searchResults = document.getElementById('searchResults');
-        
-        newsItems.forEach(item => {
-            let likeNum = parseFloat(item.likes.replace('K', '')) || 0;
-            currentLikeState[item.id] = { liked: false, count: likeNum };
-            currentSaveState[item.id] = false;
-        });
-        
-        function formatLikes(count) {
-            if (count >= 1000) return (count / 1000).toFixed(1) + 'K';
-            return count.toString();
+        newsItems.forEach(item => { let num = parseFloat(item.likes.replace('K', '')) || 0; currentLikeState[item.id] = { liked: false, count: num }; });
+
+        function formatLikes(c) { return c >= 1000 ? (c / 1000).toFixed(1) + 'K' : c.toString(); }
+        function showToast(msg) { const t = document.createElement('div'); t.className = 'toast-message'; t.innerText = msg; document.body.appendChild(t); setTimeout(() => t.classList.add('show'), 10); setTimeout(() => { t.classList.remove('show'); setTimeout(() => t.remove(), 300); }, 2500); }
+
+        // Comment storage
+        function getComments(newsId) { return JSON.parse(localStorage.getItem(`comments_${newsId}`) || '[]'); }
+        function saveComment(newsId, name, text) { const comments = getComments(newsId); comments.unshift({ id: Date.now(), name, text, time: new Date().toLocaleString('te-IN') }); localStorage.setItem(`comments_${newsId}`, JSON.stringify(comments)); }
+
+        // Share Logic
+        async function handleShare(news) { const shareData = { title: news.title, text: news.description, url: `https://rstsnews.com/share/${news.id}` }; if (navigator.share && /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent)) { try { await navigator.share(shareData); } catch (e) { } } else { showShareModal(shareData.url, news.title); } }
+        function showShareModal(url, title) {
+            const modalDiv = document.createElement('div'); modalDiv.className = 'share-modal-overlay';
+            modalDiv.innerHTML = `<div class="share-modal-content"><div class="share-modal-header"><span>షేర్ చేయండి</span><i class="fas fa-times" style="cursor:pointer" id="closeShareModal"></i></div><div class="share-options"><div class="share-option" data-platform="whatsapp"><i class="fab fa-whatsapp" style="color:#25D366;"></i><span>WhatsApp</span></div><div class="share-option" data-platform="telegram"><i class="fab fa-telegram" style="color:#0088cc;"></i><span>Telegram</span></div><div class="share-option" data-platform="twitter"><i class="fab fa-twitter" style="color:#1DA1F2;"></i><span>Twitter</span></div><div class="share-option" data-platform="copy"><i class="fas fa-link"></i><span>లింక్</span></div></div><div class="share-url"><input type="text" value="${url}" readonly id="shareUrlInput"><button id="copyUrlBtn">కాపీ</button></div></div>`;
+            document.body.appendChild(modalDiv);
+            modalDiv.querySelector('#closeShareModal').onclick = () => modalDiv.remove();
+            modalDiv.querySelectorAll('.share-option').forEach(opt => { opt.onclick = () => { const p = opt.dataset.platform; if (p === 'whatsapp') window.open(`https://wa.me/?text=${encodeURIComponent(title + ' ' + url)}`, '_blank'); else if (p === 'telegram') window.open(`https://t.me/share/url?url=${encodeURIComponent(url)}&text=${encodeURIComponent(title)}`, '_blank'); else if (p === 'twitter') window.open(`https://twitter.com/intent/tweet?text=${encodeURIComponent(title)}&url=${encodeURIComponent(url)}`, '_blank'); else if (p === 'copy') { navigator.clipboard.writeText(url); showToast('లింక్ కాపీ చేయబడింది!'); } modalDiv.remove(); }; });
+            modalDiv.querySelector('#copyUrlBtn').onclick = () => { const inp = modalDiv.querySelector('#shareUrlInput'); inp.select(); navigator.clipboard.writeText(inp.value); showToast('లింక్ కాపీ చేయబడింది!'); modalDiv.remove(); };
+            modalDiv.onclick = (e) => { if (e.target === modalDiv) modalDiv.remove(); };
         }
-        
+
+        // Comment Modal
+        function showCommentModal(news) {
+            const comments = getComments(news.id);
+            const modalDiv = document.createElement('div'); modalDiv.className = 'comment-modal-overlay';
+            modalDiv.innerHTML = `<div class="comment-modal-content"><div class="comment-modal-header"><span>💬 కామెంట్లు</span><i class="fas fa-times" style="cursor:pointer" id="closeCommentModal"></i></div><div class="comment-list" id="commentListModal">${comments.length === 0 ? '<div class="no-comments">ఇంకా కామెంట్లు లేవు. మొదటి కామెంట్ చేయండి!</div>' : comments.map(c => `<div class="comment-item"><div class="comment-avatar"><i class="fas fa-user-circle"></i></div><div class="comment-content"><div class="comment-name">${escapeHtml(c.name)}</div><div class="comment-text">${escapeHtml(c.text)}</div><div class="comment-time">${c.time}</div></div></div>`).join('')}</div><div class="comment-input-area"><input type="text" id="commenterName" placeholder="మీ పేరు" maxlength="50"><textarea id="commentText" placeholder="మీ కామెంట్ రాయండి..." rows="2" maxlength="500"></textarea><div class="comment-actions"><span class="char-count">0/500</span><button id="submitCommentBtn">పోస్ట్ చేయండి</button></div></div></div>`;
+            document.body.appendChild(modalDiv);
+            modalDiv.querySelector('#closeCommentModal').onclick = () => modalDiv.remove();
+            modalDiv.onclick = (e) => { if (e.target === modalDiv) modalDiv.remove(); };
+            const textarea = modalDiv.querySelector('#commentText'); const charSpan = modalDiv.querySelector('.char-count'); textarea.addEventListener('input', () => { charSpan.innerText = `${textarea.value.length}/500`; });
+            modalDiv.querySelector('#submitCommentBtn').onclick = () => { const name = modalDiv.querySelector('#commenterName').value.trim(); const txt = textarea.value.trim(); if (!name) { showToast('పేరు నమోదు చేయండి'); return; } if (!txt) { showToast('కామెంట్ రాయండి'); return; } saveComment(news.id, name, txt); showToast('కామెంట్ పోస్ట్ చేయబడింది!'); modalDiv.remove(); };
+        }
+        function escapeHtml(str) { return str.replace(/[&<>]/g, function (m) { if (m === '&') return '&amp;'; if (m === '<') return '&lt;'; if (m === '>') return '&gt;'; return m; }); }
+
+        // Create Reel Element - Post option replaces Save
         function createReelElement(news, idx) {
-            const reelDiv = document.createElement('div');
-            reelDiv.className = 'news-reel';
-            reelDiv.setAttribute('data-id', news.id);
-            reelDiv.setAttribute('data-index', idx);
-            
-            const imageHalf = document.createElement('div');
-            imageHalf.className = 'image-half';
-            const img = document.createElement('img');
-            img.src = news.image;
-            img.className = 'news-image';
-            img.style.filter = 'blur(6px)';
-            img.onload = () => { img.style.filter = 'none'; img.style.transition = 'filter 0.2s'; };
-            imageHalf.appendChild(img);
-            
-            const contentHalf = document.createElement('div');
-            contentHalf.className = 'content-half';
-            
-            const categoryBadge = document.createElement('div');
-            categoryBadge.className = 'category-badge';
-            categoryBadge.innerHTML = `<i class="fas fa-fire" style="font-size: 9px;"></i> ${news.category}`;
-            
-            const titleEl = document.createElement('div');
-            titleEl.className = 'news-title';
-            titleEl.innerText = news.title;
-            
-            const descEl = document.createElement('div');
-            descEl.className = 'news-desc';
-            descEl.innerText = news.description;
-            
-            const metaDiv = document.createElement('div');
-            metaDiv.className = 'meta-info';
-            metaDiv.innerHTML = `<span><i class="far fa-clock"></i> ${news.time}</span>` + (news.isTrending ? `<span class="trending-badge"><i class="fas fa-chart-line"></i> ట్రెండింగ్</span>` : '');
-            
-            const actionRow = document.createElement('div');
-            actionRow.className = 'action-row';
-            
-            const likeItem = document.createElement('div');
-            likeItem.className = 'action-item';
-            likeItem.innerHTML = `<i class="far fa-heart"></i><span>${formatLikes(currentLikeState[news.id].count)}</span>`;
-            
-            const commentItem = document.createElement('div');
-            commentItem.className = 'action-item';
-            commentItem.innerHTML = `<i class="far fa-comment-dots"></i><span>కామెంట్</span>`;
-            
-            const shareItem = document.createElement('div');
-            shareItem.className = 'action-item';
-            shareItem.innerHTML = `<i class="fas fa-share-alt"></i><span>షేర్</span>`;
-            
-            const saveItem = document.createElement('div');
-            saveItem.className = 'action-item';
-            saveItem.innerHTML = `<i class="far fa-bookmark"></i><span>సేవ్</span>`;
-            
-            likeItem.onclick = (e) => {
+            const reelDiv = document.createElement('div'); reelDiv.className = 'news-reel'; reelDiv.setAttribute('data-id', news.id);
+            const imageHalf = document.createElement('div'); imageHalf.className = 'image-half'; const img = document.createElement('img'); img.src = news.image; img.className = 'news-image'; img.style.filter = 'blur(6px)'; img.onload = () => { img.style.filter = 'none'; }; imageHalf.appendChild(img);
+            const contentHalf = document.createElement('div'); contentHalf.className = 'content-half';
+            const categoryBadge = document.createElement('div'); categoryBadge.className = 'category-badge'; categoryBadge.innerHTML = `<i class="fas fa-fire"></i> ${news.category}`;
+            const titleEl = document.createElement('div'); titleEl.className = 'news-title'; titleEl.innerText = news.title;
+            const descEl = document.createElement('div'); descEl.className = 'news-desc'; descEl.innerText = news.description;
+            const metaDiv = document.createElement('div'); metaDiv.className = 'meta-info'; metaDiv.innerHTML = `<span><i class="far fa-clock"></i> ${news.time}</span>` + (news.isTrending ? `<span class="trending-badge"><i class="fas fa-chart-line"></i> ట్రెండింగ్</span>` : '');
+            const actionRow = document.createElement('div'); actionRow.className = 'action-row';
+
+            const likeItem = document.createElement('div'); likeItem.className = 'action-item'; likeItem.innerHTML = `<i class="far fa-heart"></i><span>${formatLikes(currentLikeState[news.id].count)}</span>`;
+            const commentItem = document.createElement('div'); commentItem.className = 'action-item'; commentItem.innerHTML = `<i class="far fa-comment-dots"></i><span>కామెంట్</span>`;
+            const shareItem = document.createElement('div'); shareItem.className = 'action-item'; shareItem.innerHTML = `<i class="fas fa-share-alt"></i><span>షేర్</span>`;
+            const postItem = document.createElement('div'); postItem.className = 'action-item'; postItem.innerHTML = `<i class="fas fa-plus-circle"></i><span>పోస్ట్</span>`;
+
+            likeItem.onclick = (e) => { e.stopPropagation(); const state = currentLikeState[news.id]; if (!state.liked) { state.liked = true; state.count += 1; likeItem.innerHTML = `<i class="fas fa-heart" style="color:#E11D48;"></i><span>${formatLikes(state.count)}</span>`; showToast('లైక్ చేసారు!'); } else { state.liked = false; state.count -= 1; likeItem.innerHTML = `<i class="far fa-heart"></i><span>${formatLikes(state.count)}</span>`; showToast('లైక్ తొలగించారు'); } };
+            commentItem.onclick = (e) => { e.stopPropagation(); showCommentModal(news); };
+            shareItem.onclick = (e) => { e.stopPropagation(); handleShare(news); };
+            postItem.onclick = (e) => {
                 e.stopPropagation();
-                const state = currentLikeState[news.id];
-                if (!state.liked) {
-                    state.liked = true;
-                    state.count += 1;
-                    likeItem.innerHTML = `<i class="fas fa-heart" style="color:#E11D48;"></i><span>${formatLikes(state.count)}</span>`;
-                } else {
-                    state.liked = false;
-                    state.count -= 1;
-                    likeItem.innerHTML = `<i class="far fa-heart"></i><span>${formatLikes(state.count)}</span>`;
-                }
+                window.location.href = 'POST/post.html';
             };
-            
-            commentItem.onclick = (e) => {
-                e.stopPropagation();
-                alert(`💬 "${news.title}"\nకామెంట్ల విభాగం త్వరలో అందుబాటులోకి వస్తుంది.`);
-            };
-            
-            shareItem.onclick = (e) => {
-                e.stopPropagation();
-                alert(`🔗 "${news.title}" షేర్ చేయబడింది!\nలింక్: https://rstsnews.com/share/${news.id}`);
-            };
-            
-            saveItem.onclick = (e) => {
-                e.stopPropagation();
-                if (!currentSaveState[news.id]) {
-                    currentSaveState[news.id] = true;
-                    saveItem.innerHTML = `<i class="fas fa-bookmark" style="color:#F59E0B;"></i><span>సేవ్</span>`;
-                } else {
-                    currentSaveState[news.id] = false;
-                    saveItem.innerHTML = `<i class="far fa-bookmark"></i><span>సేవ్</span>`;
-                }
-            };
-            
-            actionRow.append(likeItem, commentItem, shareItem, saveItem);
+
+
+            actionRow.append(likeItem, commentItem, shareItem, postItem);
             contentHalf.append(categoryBadge, titleEl, descEl, metaDiv, actionRow);
             reelDiv.append(imageHalf, contentHalf);
             return reelDiv;
         }
-        
-        function renderAllReels() {
-            container.innerHTML = '';
-            newsItems.forEach((news, idx) => container.appendChild(createReelElement(news, idx)));
-            updateCounter();
+
+        function renderAllReels() { container.innerHTML = ''; newsItems.forEach((n, i) => container.appendChild(createReelElement(n, i))); updateCounter(); }
+        function updateCounter() { const total = newsItems.length; const idx = getCurrentVisibleIndex(); slideCounterSpan.innerText = `${idx + 1}/${total}`; }
+        function getCurrentVisibleIndex() { const reels = document.querySelectorAll('.news-reel'); if (!reels.length) return 0; const rectC = container.getBoundingClientRect(); let maxIdx = 0, maxArea = 0; reels.forEach((r, i) => { const rect = r.getBoundingClientRect(); const top = Math.max(rect.top, rectC.top); const bot = Math.min(rect.bottom, rectC.bottom); const area = Math.max(0, bot - top); if (area > maxArea) { maxArea = area; maxIdx = i; } }); return maxIdx; }
+
+        const container = document.getElementById('reelsContainer'), slideCounterSpan = document.getElementById('slideCounter');
+        const searchModalDiv = document.getElementById('searchModal'), searchInputEl = document.getElementById('searchInput'), searchResultsDiv = document.getElementById('searchResults');
+        document.getElementById('searchIcon').onclick = () => searchModalDiv.classList.add('active');
+        document.getElementById('closeSearch').onclick = () => searchModalDiv.classList.remove('active');
+        searchInputEl.addEventListener('input', (e) => { const q = e.target.value.trim(); if (!q) { searchResultsDiv.innerHTML = '<div class="text-center text-gray-400 p-4">🔍 న్యూస్ సెర్చ్ చేయండి</div>'; return; } const filtered = allNews.filter(n => n.title.toLowerCase().includes(q.toLowerCase()) || n.description.toLowerCase().includes(q.toLowerCase())); if (!filtered.length) { searchResultsDiv.innerHTML = '<div class="text-center text-gray-400 p-4">😞 వార్తలు లేవు</div>'; return; } searchResultsDiv.innerHTML = filtered.map(n => `<div class="search-result-item" data-id="${n.id}"><div class="font-bold text-white text-sm">${n.title}</div><div class="text-gray-300 text-xs mt-1">${n.description.substring(0, 80)}...</div><div class="text-rsts-primary text-xs mt-1">${n.category}</div></div>`).join(''); document.querySelectorAll('.search-result-item').forEach(el => { el.addEventListener('click', () => { const id = parseInt(el.dataset.id); const idx = newsItems.findIndex(n => n.id === id); if (idx !== -1) { document.querySelectorAll('.news-reel')[idx]?.scrollIntoView({ behavior: 'smooth', block: 'start' }); searchModalDiv.classList.remove('active'); setTimeout(updateCounter, 300); } }); }); });
+
+        let scrollTimeout; container.addEventListener('scroll', () => { if (scrollTimeout) clearTimeout(scrollTimeout); scrollTimeout = setTimeout(updateCounter, 80); });
+        container.addEventListener('scrollend', updateCounter);
+        renderAllReels(); setTimeout(updateCounter, 150);
+
+        // Filters
+        const filterIcon = document.getElementById('filterIcon'); const filterMenu = document.getElementById('filterMenu'); const filterOptions = document.querySelectorAll('.filter-option');
+        filterIcon.addEventListener('click', (e) => { e.stopPropagation(); filterMenu.classList.toggle('show'); });
+        document.addEventListener('click', (e) => { if (!filterIcon.contains(e.target) && !filterMenu.contains(e.target)) filterMenu.classList.remove('show'); });
+        function applyFilter(filter) {
+            if (filter === 'today') { newsItems = allNews.filter(n => n.time.includes('గంట') || n.time.includes('రోజు') ? true : false); renderAllReels(); showToast('Today\'s News మాత్రమే'); }
+            else { newsItems = [...allNews]; renderAllReels(); showToast('All News చూపిస్తుంది'); }
         }
-        
-        function updateCounter() {
-            const total = newsItems.length;
-            const visibleIndex = getCurrentVisibleIndex();
-            slideCounterSpan.innerText = `${visibleIndex + 1}/${total}`;
-        }
-        
-        function getCurrentVisibleIndex() {
-            const reels = document.querySelectorAll('.news-reel');
-            if (!reels.length) return 0;
-            const containerRect = container.getBoundingClientRect();
-            let maxIndex = 0, maxArea = 0;
-            reels.forEach((reel, i) => {
-                const rect = reel.getBoundingClientRect();
-                const visibleTop = Math.max(rect.top, containerRect.top);
-                const visibleBottom = Math.min(rect.bottom, containerRect.bottom);
-                const area = Math.max(0, visibleBottom - visibleTop);
-                if (area > maxArea) { maxArea = area; maxIndex = i; }
-            });
-            return maxIndex;
-        }
-        
-        function performSearch(query) {
-            if (!query.trim()) {
-                searchResults.innerHTML = '<div class="text-center text-gray-400 p-4">🔍 న్యూస్ సెర్చ్ చేయండి</div>';
-                return;
-            }
-            const filtered = allNews.filter(n => n.title.toLowerCase().includes(query.toLowerCase()) || n.description.toLowerCase().includes(query.toLowerCase()));
-            if (filtered.length === 0) {
-                searchResults.innerHTML = '<div class="text-center text-gray-400 p-4">😞 వార్తలు కనుగొనబడలేదు</div>';
-                return;
-            }
-            searchResults.innerHTML = filtered.map(n => `
-                <div class="search-result-item" data-id="${n.id}">
-                    <div class="font-bold text-white text-sm">${n.title}</div>
-                    <div class="text-gray-300 text-xs mt-1 line-clamp-2">${n.description.substring(0, 80)}...</div>
-                    <div class="text-rsts-primary text-xs mt-1">${n.category}</div>
-                </div>
-            `).join('');
-            document.querySelectorAll('.search-result-item').forEach(el => {
-                el.addEventListener('click', () => {
-                    const id = parseInt(el.dataset.id);
-                    const targetIndex = newsItems.findIndex(n => n.id === id);
-                    if (targetIndex !== -1) {
-                        const targetReel = document.querySelectorAll('.news-reel')[targetIndex];
-                        if (targetReel) targetReel.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                        searchModal.classList.remove('active');
-                        setTimeout(() => updateCounter(), 300);
-                    }
-                });
-            });
-        }
-        
-        document.getElementById('searchIcon').onclick = () => searchModal.classList.add('active');
-        document.getElementById('closeSearch').onclick = () => searchModal.classList.remove('active');
-        searchInput.addEventListener('input', (e) => performSearch(e.target.value));
-        
-        let scrollTimeout;
-        container.addEventListener('scroll', () => {
-            if (scrollTimeout) clearTimeout(scrollTimeout);
-            scrollTimeout = setTimeout(() => updateCounter(), 80);
-        });
-        container.addEventListener('scrollend', () => updateCounter());
-        
-        renderAllReels();
-        setTimeout(() => updateCounter(), 150);
-        window.addEventListener('resize', () => updateCounter());
-        
-        console.log(`RSTS Scroll Loaded - Total News: ${newsItems.length}`);
+        filterOptions.forEach(opt => { opt.addEventListener('click', () => { const filter = opt.dataset.filter; filterOptions.forEach(o => o.classList.remove('active')); opt.classList.add('active'); filterMenu.classList.remove('show'); applyFilter(filter); }); });
+
+       
     </script>
 </body>
+
 </html>

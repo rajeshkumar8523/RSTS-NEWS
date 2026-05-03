@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="te">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
+    <title>నా ప్రొఫైల్ | RSTS న్యూస్</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'telugu': ['"Noto Sans Telugu"', '"Gadugi"', 'Segoe UI', 'sans-serif'],
+                    },
+                    colors: {
+                        'rsts-primary': '#E11D48',
+                        'rsts-dark': '#1F2937',
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Telugu:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Noto Sans Telugu', 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .profile-container {
+            max-width: 500px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 32px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            animation: slideUp 0.3s ease;
+        }
+
+        @keyframes slideUp {
+            from {
+                transform: translateY(30px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .profile-header {
+            background: linear-gradient(135deg, #E11D48, #ff6b6b);
+            padding: 30px 25px 50px 25px;
+            position: relative;
+            text-align: center;
+        }
+
+        .back-btn {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            color: white;
+            font-size: 22px;
+            cursor: pointer;
+            width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.2);
+            transition: all 0.2s;
+        }
+
+        .back-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: scale(1.05);
+        }
+
+        .profile-avatar {
+            width: 100px;
+            height: 100px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 15px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+            cursor: pointer;
+            transition: transform 0.2s;
+            position: relative;
+        }
+
+        .profile-avatar:hover {
+            transform: scale(1.02);
+        }
+
+        .profile-avatar i {
+            font-size: 60px;
+            color: #E11D48;
+        }
+
+        .avatar-edit {
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            background: #E11D48;
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            border: 2px solid white;
+        }
+
+        .profile-name {
+            font-size: 22px;
+            font-weight: 800;
+            color: white;
+            margin-bottom: 5px;
+        }
+
+        .profile-join-date {
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .stats-row {
+            display: flex;
+            justify-content: space-around;
+            background: white;
+            padding: 20px;
+            margin-top: -25px;
+            margin-left: 20px;
+            margin-right: 20px;
+            border-radius: 25px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            position: relative;
+            z-index: 2;
+        }
+
+        .stat-item {
+            text-align: center;
+            flex: 1;
+        }
+
+        .stat-number {
+            font-size: 22px;
+            font-weight: 800;
+            color: #E11D48;
+        }
+
+        .stat-label {
+            font-size: 11px;
+            color: #6b7280;
+            margin-top: 5px;
+        }
+
+        .profile-content {
+            padding: 25px;
+        }
+
+        .info-section {
+            margin-bottom: 25px;
+        }
+
+        .section-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: #1f2937;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            border-left: 3px solid #E11D48;
+            padding-left: 12px;
+        }
+
+        .info-card {
+            background: #f9fafb;
+            border-radius: 20px;
+            padding: 15px;
+        }
+
+        .info-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 0;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .info-row:last-child {
+            border-bottom: none;
+        }
+
+        .info-icon {
+            width: 36px;
+            height: 36px;
+            background: #fef2f2;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #E11D48;
+        }
+
+        .info-text {
+            flex: 1;
+        }
+
+        .info-label {
+            font-size: 12px;
+            color: #6b7280;
+        }
+
+        .info-value {
+            font-size: 14px;
+            font-weight: 600;
+            color: #1f2937;
+        }
+
+        .edit-btn {
+            background: #E11D48;
+            color: white;
+            border: none;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 11px;
+            cursor: pointer;
+        }
+
+        .my-posts-section {
+            margin-top: 25px;
+        }
+
+        .post-item {
+            background: #f9fafb;
+            border-radius: 16px;
+            padding: 12px;
+            margin-bottom: 12px;
+            display: flex;
+            gap: 12px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .post-item:hover {
+            background: #fef2f2;
+            transform: translateX(5px);
+        }
+
+        .post-img {
+            width: 60px;
+            height: 60px;
+            border-radius: 12px;
+            object-fit: cover;
+            background: #e5e7eb;
+        }
+
+        .post-content {
+            flex: 1;
+        }
+
+        .post-title {
+            font-size: 13px;
+            font-weight: 700;
+            color: #1f2937;
+            margin-bottom: 4px;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .post-category {
+            font-size: 10px;
+            color: #E11D48;
+            font-weight: 600;
+        }
+
+        .post-status {
+            font-size: 10px;
+            color: #f59e0b;
+            margin-top: 4px;
+        }
+
+        .logout-btn {
+            width: 100%;
+            padding: 14px;
+            background: #fef2f2;
+            border: 1px solid #fecaca;
+            border-radius: 40px;
+            color: #E11D48;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 20px;
+        }
+
+        .logout-btn:hover {
+            background: #E11D48;
+            color: white;
+            border-color: #E11D48;
+        }
+
+        .empty-posts {
+            text-align: center;
+            padding: 30px;
+            color: #9ca3af;
+        }
+
+        .toast-message {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(8px);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-size: 13px;
+            z-index: 10000;
+            transition: transform 0.3s ease;
+            white-space: nowrap;
+        }
+
+        .toast-message.show {
+            transform: translateX(-50%) translateY(0);
+        }
+
+        @media (max-width: 500px) {
+            body {
+                padding: 10px;
+            }
+            .stats-row {
+                margin-left: 15px;
+                margin-right: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="profile-container">
+        <div class="profile-header">
+            <div class="back-btn" onclick="goToHome()">
+                <i class="fas fa-arrow-left"></i>
+            </div>
+            <div class="profile-avatar" id="avatarClick">
+                <i class="fas fa-user-circle"></i>
+                <div class="avatar-edit">
+                    <i class="fas fa-camera"></i>
+                </div>
+            </div>
+            <div class="profile-name" id="profileName">RSTS యూజర్</div>
+            <div class="profile-join-date" id="joinDate">చేరిన తేదీ: ఈరోజు</div>
+        </div>
+
+        <div class="stats-row">
+            <div class="stat-item">
+                <div class="stat-number" id="postsCount">0</div>
+                <div class="stat-label">నా పోస్ట్లు</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number" id="likesCount">0</div>
+                <div class="stat-label">లైక్లు</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number" id="commentsCount">0</div>
+                <div class="stat-label">కామెంట్లు</div>
+            </div>
+        </div>
+
+        <div class="profile-content">
+            <div class="info-section">
+                <div class="section-title">
+                    <i class="fas fa-user-circle"></i>
+                    వ్యక్తిగత సమాచారం
+                </div>
+                <div class="info-card">
+                    <div class="info-row">
+                        <div class="info-icon"><i class="fas fa-user"></i></div>
+                        <div class="info-text">
+                            <div class="info-label">పేరు</div>
+                            <div class="info-value" id="displayName">RSTS యూజర్</div>
+                        </div>
+                        <button class="edit-btn" onclick="editName()"><i class="fas fa-pen"></i> మార్చు</button>
+                    </div>
+                    <div class="info-row">
+                        <div class="info-icon"><i class="fas fa-envelope"></i></div>
+                        <div class="info-text">
+                            <div class="info-label">ఇమెయిల్</div>
+                            <div class="info-value" id="displayEmail">user@rsts.com</div>
+                        </div>
+                        <button class="edit-btn" onclick="editEmail()"><i class="fas fa-pen"></i> మార్చు</button>
+                    </div>
+                    <div class="info-row">
+                        <div class="info-icon"><i class="fas fa-phone"></i></div>
+                        <div class="info-text">
+                            <div class="info-label">మొబైల్</div>
+                            <div class="info-value" id="displayPhone">----</div>
+                        </div>
+                        <button class="edit-btn" onclick="editPhone()"><i class="fas fa-plus"></i> జోడించు</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="my-posts-section">
+                <div class="section-title">
+                    <i class="fas fa-newspaper"></i>
+                    నా పోస్ట్లు
+                </div>
+                <div id="userPostsList">
+                    <div class="empty-posts">
+                        <i class="fas fa-newspaper" style="font-size: 40px; opacity: 0.5;"></i>
+                        <p style="margin-top: 10px;">మీరు ఇంకా ఏ పోస్ట్ చేయలేదు</p>
+                        <button class="edit-btn" style="margin-top: 10px; background: #E11D48; padding: 8px 20px;" onclick="goToPost()">+ న్యూస్ పోస్ట్ చేయండి</button>
+                    </div>
+                </div>
+            </div>
+
+            <button class="logout-btn" onclick="logout()">
+                <i class="fas fa-sign-out-alt"></i> లాగౌట్
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // User data management
+        let currentUser = {
+            name: 'RSTS యూజర్',
+            email: 'user@rsts.com',
+            phone: '',
+            avatar: null,
+            joinDate: new Date().toLocaleDateString('te-IN'),
+            totalLikes: 0,
+            totalComments: 0
+        };
+
+        // Load user data from localStorage
+        function loadUserData() {
+            const savedUser = localStorage.getItem('rsts_user_profile');
+            if (savedUser) {
+                currentUser = JSON.parse(savedUser);
+            } else {
+                // Initialize new user
+                currentUser.joinDate = new Date().toLocaleDateString('te-IN');
+                saveUserData();
+            }
+            
+            // Update UI
+            document.getElementById('profileName').innerText = currentUser.name;
+            document.getElementById('displayName').innerText = currentUser.name;
+            document.getElementById('displayEmail').innerText = currentUser.email;
+            document.getElementById('displayPhone').innerText = currentUser.phone || '----';
+            document.getElementById('joinDate').innerHTML = `చేరిన తేదీ: ${currentUser.joinDate}`;
+        }
+
+        function saveUserData() {
+            localStorage.setItem('rsts_user_profile', JSON.stringify(currentUser));
+        }
+
+        // Edit functions
+        function editName() {
+            const newName = prompt('మీ పేరు నమోదు చేయండి:', currentUser.name);
+            if (newName && newName.trim()) {
+                currentUser.name = newName.trim();
+                saveUserData();
+                loadUserData();
+                showToast('పేరు విజయవంతంగా మార్చబడింది!');
+            }
+        }
+
+        function editEmail() {
+            const newEmail = prompt('మీ ఇమెయిల్ నమోదు చేయండి:', currentUser.email);
+            if (newEmail && newEmail.includes('@')) {
+                currentUser.email = newEmail.trim();
+                saveUserData();
+                loadUserData();
+                showToast('ఇమెయిల్ విజయవంతంగా మార్చబడింది!');
+            } else if (newEmail) {
+                showToast('దయచేసి సరైన ఇమెయిల్ నమోదు చేయండి');
+            }
+        }
+
+        function editPhone() {
+            const newPhone = prompt('మీ మొబైల్ నంబర్ నమోదు చేయండి:', currentUser.phone);
+            if (newPhone && newPhone.trim()) {
+                currentUser.phone = newPhone.trim();
+                saveUserData();
+                loadUserData();
+                showToast('మొబైల్ నంబర్ సేవ్ చేయబడింది!');
+            }
+        }
+
+        // Avatar upload
+        document.getElementById('avatarClick').addEventListener('click', () => {
+            const input = document.createElement('input');
+            input.type = 'file';
+            input.accept = 'image/*';
+            input.onchange = (e) => {
+                const file = e.target.files[0];
+                if (file && file.type.startsWith('image/')) {
+                    const reader = new FileReader();
+                    reader.onload = (ev) => {
+                        const avatarIcon = document.querySelector('.profile-avatar i');
+                        if (avatarIcon) {
+                            // Change from icon to image
+                            const avatarDiv = document.querySelector('.profile-avatar');
+                            avatarDiv.innerHTML = `<img src="${ev.target.result}" style="width: 100%; height: 100%; border-radius: 50%; object-fit: cover;"><div class="avatar-edit"><i class="fas fa-camera"></i></div>`;
+                            currentUser.avatar = ev.target.result;
+                            saveUserData();
+                            showToast('ప్రొఫైల్ చిత్రం అప్డేట్ చేయబడింది!');
+                        }
+                    };
+                    reader.readAsDataURL(file);
+                }
+            };
+            input.click();
+        });
+
+        // Load user posts
+        function loadUserPosts() {
+            const userPosts = JSON.parse(localStorage.getItem('rsts_pending_news') || '[]');
+            const userPostsList = document.getElementById('userPostsList');
+            const postsCountSpan = document.getElementById('postsCount');
+            
+            // Filter posts by user email or name (in real scenario by user ID)
+            // For demo, show all posts from this browser
+            const myPosts = userPosts.filter(post => post.reporterEmail === currentUser.email || post.reporterName === currentUser.name);
+            
+            postsCountSpan.innerText = myPosts.length;
+            
+            if (myPosts.length === 0) {
+                userPostsList.innerHTML = `<div class="empty-posts">
+                    <i class="fas fa-newspaper" style="font-size: 40px; opacity: 0.5;"></i>
+                    <p style="margin-top: 10px;">మీరు ఇంకా ఏ పోస్ట్ చేయలేదు</p>
+                    <button class="edit-btn" style="margin-top: 10px; background: #E11D48; padding: 8px 20px;" onclick="goToPost()">+ న్యూస్ పోస్ట్ చేయండి</button>
+                </div>`;
+                return;
+            }
+            
+            // Calculate total likes from user posts
+            let totalLikes = 0;
+            let totalComments = 0;
+            
+            userPostsList.innerHTML = myPosts.map(post => {
+                // Count likes from localStorage
+                const postLikes = JSON.parse(localStorage.getItem(`likes_${post.id}`) || '0');
+                totalLikes += typeof postLikes === 'number' ? postLikes : 0;
+                
+                const postComments = JSON.parse(localStorage.getItem(`comments_${post.id}`) || '[]');
+                totalComments += postComments.length;
+                
+                return `
+                    <div class="post-item" onclick="viewPost('${post.id}')">
+                        <img src="${post.image || 'https://picsum.photos/id/1/100/100'}" class="post-img" onerror="this.src='https://picsum.photos/id/1/100/100'">
+                        <div class="post-content">
+                            <div class="post-title">${escapeHtml(post.title)}</div>
+                            <div class="post-category"><i class="fas fa-tag"></i> ${post.category}</div>
+                            <div class="post-status"><i class="fas fa-clock"></i> ${post.time || 'పెండింగ్'}</div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+            
+            currentUser.totalLikes = totalLikes;
+            currentUser.totalComments = totalComments;
+            document.getElementById('likesCount').innerText = totalLikes;
+            document.getElementById('commentsCount').innerText = totalComments;
+            saveUserData();
+        }
+        
+        function escapeHtml(str) {
+            if (!str) return '';
+            return str.replace(/[&<>]/g, function(m) {
+                if (m === '&') return '&amp;';
+                if (m === '<') return '&lt;';
+                if (m === '>') return '&gt;';
+                return m;
+            });
+        }
+        
+        function viewPost(postId) {
+            showToast('పోస్ట్ వివరాలు త్వరలో...');
+            // Navigate to main page and scroll to post
+            localStorage.setItem('scroll_to_post', postId);
+            window.location.href = '../index.html';
+        }
+        
+        function showToast(msg) {
+            const toast = document.createElement('div');
+            toast.className = 'toast-message';
+            toast.innerText = msg;
+            document.body.appendChild(toast);
+            setTimeout(() => toast.classList.add('show'), 10);
+            setTimeout(() => {
+                toast.classList.remove('show');
+                setTimeout(() => toast.remove(), 300);
+            }, 2500);
+        }
+        
+        function goToHome() {
+            window.location.href = '../index.html';
+        }
+        
+        function goToPost() {
+            window.location.href = '../POST/post.html';
+        }
+        
+        function logout() {
+            if (confirm('మీరు నిజంగా లాగౌట్ చేయాలనుకుంటున్నారా?')) {
+                // Clear session data but keep profile
+                localStorage.removeItem('rsts_user_session');
+                showToast('లాగౌట్ విజయవంతమైంది!');
+                setTimeout(() => {
+                    window.location.href = '../index.html';
+                }, 1000);
+            }
+        }
+        
+        // Initialize
+        loadUserData();
+        loadUserPosts();
+        
+        // Restore avatar if exists
+        if (currentUser.avatar) {
+            const avatarDiv = document.querySelector('.profile-avatar');
+            avatarDiv.innerHTML = `<img src="${currentUser.avatar}" style="width: 100%; height: 100%; border-radius: 50%; object-fit: cover;"><div class="avatar-edit"><i class="fas fa-camera"></i></div>`;
+        }
+    </script>
+</body>
+
+</html>
